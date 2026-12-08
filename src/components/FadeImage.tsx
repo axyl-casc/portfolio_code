@@ -25,11 +25,19 @@ export function FadeImage({
   style,
   showSkeleton = true,
 }: FadeImageProps) {
-  const [loaded, setLoaded] = useState(false);
+  const isPrerendered =
+    typeof document !== 'undefined' && document.documentElement.dataset.prerendered === 'true';
+  const [loaded, setLoaded] = useState(isPrerendered || typeof document === 'undefined');
   const imgRef = useRef<HTMLImageElement>(null);
+  const firstSrc = useRef(src);
 
-  // Reset loaded state whenever the image source changes
+  // Reset loaded state whenever the image source changes, but keep the initial
+  // prerendered image visible instead of hiding and fading it in again.
   useEffect(() => {
+    if (firstSrc.current === src) {
+      return;
+    }
+
     setLoaded(false);
   }, [src]);
 

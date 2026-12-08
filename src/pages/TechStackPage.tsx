@@ -3,6 +3,8 @@ import {
   CATEGORIES,
   techItems,
   PROJECT_STACK_PROFILES,
+  TIER_LABELS,
+  TIER_ORDER,
   type TechCategory,
   type TechItem,
   type ProjectStackProfile
@@ -13,7 +15,7 @@ import { tagPath } from '../utils/tags';
 export function TechStackPage() {
   const [activeCategory, setActiveCategory] = useState<TechCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'default' | 'rating-desc' | 'name-asc'>('default');
+  const [sortBy, setSortBy] = useState<'default' | 'tier' | 'name-asc'>('default');
   const [selectedProjectSlug, setSelectedProjectSlug] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'matrix'>('grid');
 
@@ -50,7 +52,7 @@ export function TechStackPage() {
         const matchesName = item.name.toLowerCase().includes(q);
         const matchesDesc = item.description.toLowerCase().includes(q);
         const matchesBadge = item.badge.toLowerCase().includes(q);
-        const matchesProficiency = item.proficiencyLabel.toLowerCase().includes(q);
+        const matchesProficiency = TIER_LABELS[item.tier].toLowerCase().includes(q);
         const matchesTags = item.tags.some((t) => t.toLowerCase().includes(q));
         const matchesProjects = item.projects.some((p) => p.name.toLowerCase().includes(q));
         const matchesHighlights = item.highlights.some((h) => h.toLowerCase().includes(q));
@@ -71,8 +73,8 @@ export function TechStackPage() {
       return true;
     });
 
-    if (sortBy === 'rating-desc') {
-      result = [...result].sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name));
+    if (sortBy === 'tier') {
+      result = [...result].sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name));
     } else if (sortBy === 'name-asc') {
       result = [...result].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -114,17 +116,12 @@ export function TechStackPage() {
     setSelectedProjectSlug('');
   };
 
-  const renderStars = (rating: number, max = 5) => {
-    return (
-      <div className="flex items-center gap-0.5 text-amber-400 text-sm" aria-label={`${rating} out of ${max} stars`}>
-        {Array.from({ length: max }, (_, i) => (
-          <span key={i} className={i < rating ? 'text-amber-400' : 'text-base-content/20'}>
-            ★
-          </span>
-        ))}
-      </div>
-    );
-  };
+  const tierBadgeClass = (tier: TechItem['tier']) =>
+    tier === 'shipped'
+      ? 'bg-success/15 text-success border border-success/30 font-bold'
+      : tier === 'coursework'
+      ? 'bg-secondary/10 text-secondary border border-secondary/25'
+      : 'bg-base-content/10 text-base-content/75';
 
   return (
     <main id="main-content" className="site-main flex-1 space-y-8" tabIndex={-1}>
@@ -134,11 +131,11 @@ export function TechStackPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-3">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              Full-Stack Architecture &amp; Skill Ratings
+              Full-Stack Architecture &amp; Evidence
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary">
               Tech Stacks &amp; Systems
-            </h2>
+            </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -236,7 +233,7 @@ export function TechStackPage() {
                 className="select select-xs rounded-lg bg-base-200/80 border-base-content/15 text-xs text-base-content font-medium"
               >
                 <option value="default">Default Order</option>
-                <option value="rating-desc">Highest Rated (5 → 1)</option>
+                <option value="tier">Evidence (shipped first)</option>
                 <option value="name-asc">Name (A → Z)</option>
               </select>
             </div>
@@ -282,7 +279,7 @@ export function TechStackPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tech, rating, keyword, project..."
+              placeholder="Search tech, evidence tier, keyword, project..."
               className="input input-sm w-full pl-10 pr-9 py-4 rounded-xl bg-base-200/50 border-base-content/15 text-sm focus:border-primary focus:bg-base-100 transition-all text-base-content"
               aria-label="Search technologies"
             />
@@ -328,7 +325,7 @@ export function TechStackPage() {
             )}
             {sortBy !== 'default' && (
               <span className="badge badge-sm badge-outline gap-1">
-                Sort: {sortBy === 'rating-desc' ? 'Highest Rated' : 'A-Z'}
+                Sort: {sortBy === 'tier' ? 'Evidence' : 'A-Z'}
                 <button type="button" onClick={() => setSortBy('default')} className="hover:font-bold">×</button>
               </span>
             )}
@@ -364,7 +361,7 @@ export function TechStackPage() {
                 <span className="badge badge-primary badge-sm font-semibold">Interactive Stack Blueprint</span>
                 <span className="text-xs text-base-content/70">{selectedProject.role}</span>
               </div>
-              <h3 className="text-2xl font-black text-primary mt-1">{selectedProject.projectName}</h3>
+              <h2 className="text-2xl font-black text-primary mt-1">{selectedProject.projectName}</h2>
               <p className="mt-2 text-sm text-base-content/85 max-w-2xl leading-relaxed">
                 {selectedProject.summary}
               </p>
@@ -386,7 +383,17 @@ export function TechStackPage() {
                   rel="noreferrer"
                   className="btn btn-outline btn-sm rounded-full"
                 >
-                  Live Demo ↗
+                  {selectedProject.liveLabel || 'Live Demo'} ↗
+                </a>
+              )}
+              {selectedProject.storeUrl && (
+                <a
+                  href={selectedProject.storeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary btn-sm rounded-full"
+                >
+                  View on Steam ↗
                 </a>
               )}
               {selectedProject.repoUrl && (
@@ -477,6 +484,7 @@ export function TechStackPage() {
       {/* MATRIX VIEW (Side-by-side Architectural Board) */}
       {viewMode === 'matrix' && (
         <div className="space-y-6">
+          <h2 className="sr-only">Technology matrix by category</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CATEGORIES.map((cat) => {
               const items = groupedItems[cat.id];
@@ -513,14 +521,13 @@ export function TechStackPage() {
                             </span>
                           </div>
 
-                          {/* Star Rating in Matrix */}
+                          {/* Evidence Tier in Matrix */}
                           <div className="mt-1.5 flex items-center justify-between">
-                            <div className="flex items-center gap-1">
-                              {renderStars(item.rating)}
-                              <span className="text-[11px] font-bold text-amber-500">{item.rating}/5</span>
-                            </div>
+                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${tierBadgeClass(item.tier)}`}>
+                              {TIER_LABELS[item.tier]}
+                            </span>
                             <span className="text-[10px] text-base-content/60 font-medium">
-                              {item.proficiencyLabel}
+                              {item.projects.length > 0 ? `${item.projects.length} project${item.projects.length === 1 ? '' : 's'}` : 'No shipped project'}
                             </span>
                           </div>
 
@@ -584,9 +591,9 @@ export function TechStackPage() {
                       </svg>
                     </span>
                     <div>
-                      <h3 className="text-2xl font-extrabold tracking-tight text-primary">
+                      <h2 className="text-2xl font-extrabold tracking-tight text-primary">
                         {cat.name}
-                      </h3>
+                      </h2>
                       <p className="text-sm text-base-content/75">
                         {cat.shortDesc}
                       </p>
@@ -613,33 +620,24 @@ export function TechStackPage() {
                           }`}
                         >
                           <div className="card-body p-6 flex flex-col justify-between h-full space-y-4">
-                            {/* Header: Title, Badge & 5-Star Rating */}
+                            {/* Header: Title, Badge & Evidence Tier */}
                             <div>
                               <div className="flex items-start justify-between gap-2">
-                                <h4 className="text-xl font-bold tracking-tight text-base-content hover:text-primary transition-colors">
+                                <h3 className="text-xl font-bold tracking-tight text-base-content hover:text-primary transition-colors">
                                   {item.name}
-                                </h4>
+                                </h3>
                                 <span className="badge badge-sm badge-outline text-[11px] shrink-0 font-medium">
                                   {item.badge}
                                 </span>
                               </div>
 
-                              {/* 5-Star Rating Bar */}
+                              {/* Evidence Tier Bar */}
                               <div className="mt-2.5 flex items-center justify-between gap-2 p-2 rounded-xl bg-base-200/50 border border-base-content/10">
-                                <div className="flex items-center gap-1.5">
-                                  {renderStars(item.rating)}
-                                  <span className="text-xs font-extrabold text-amber-500">
-                                    {item.rating}/5
-                                  </span>
-                                </div>
-                                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                                  item.rating === 5
-                                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 font-bold'
-                                    : item.rating === 4
-                                    ? 'bg-primary/10 text-primary border border-primary/25'
-                                    : 'bg-base-content/10 text-base-content/75'
-                                }`}>
-                                  {item.proficiencyLabel}
+                                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${tierBadgeClass(item.tier)}`}>
+                                  {TIER_LABELS[item.tier]}
+                                </span>
+                                <span className="text-[11px] text-base-content/60 font-medium">
+                                  {item.projects.length > 0 ? `${item.projects.length} linked project${item.projects.length === 1 ? '' : 's'}` : 'No shipped project yet'}
                                 </span>
                               </div>
 
@@ -733,7 +731,7 @@ export function TechStackPage() {
             <div className="content-card p-12 text-center space-y-3">
               <p className="text-lg font-bold text-base-content">No technologies match your filter criteria.</p>
               <p className="text-sm text-base-content/75">
-                Try lowering your star rating threshold, changing your search keyword, or clearing your active filters.
+                Try a different keyword, switching category, or clearing your active filters.
               </p>
               <button
                 type="button"
@@ -750,7 +748,7 @@ export function TechStackPage() {
       {/* Footer Navigation Box */}
       <div className="content-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div>
-          <h4 className="text-base font-bold text-base-content">Interested in seeing how these are applied?</h4>
+          <h2 className="text-base font-bold text-base-content">Interested in seeing how these are applied?</h2>
           <p className="text-sm text-base-content/80 mt-1">
             Browse through detailed project writeups, interactive demos, and source code repositories.
           </p>
@@ -759,7 +757,7 @@ export function TechStackPage() {
           <a href="/other_projects" className="btn btn-primary btn-sm rounded-full">
             Browse All Projects →
           </a>
-          <a href="/#technical-skills" className="btn btn-outline btn-sm rounded-full">
+          <a href="/#skills" className="btn btn-outline btn-sm rounded-full">
             Skills Overview
           </a>
         </div>

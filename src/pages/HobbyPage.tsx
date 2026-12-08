@@ -18,7 +18,7 @@ export function HobbyPage({ hobby }: { hobby: Hobby }) {
     <main id="main-content" className="site-main flex-1" tabIndex={-1}>
       <section className="max-w-4xl mx-auto content-card shadow-lg p-6 sm:p-10 space-y-8">
         <div className="space-y-4">
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-primary">{hobby.title}</h2>
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-primary">{hobby.title}</h1>
           {hobby.tags && hobby.tags.length > 0 && (
             <div className="flex flex-wrap gap-2 pt-1">
               {hobby.tags.map((tag) => (
@@ -47,7 +47,7 @@ export function HobbyPage({ hobby }: { hobby: Hobby }) {
 
         {hobby.highlights && hobby.highlights.length > 0 && (
           <div className="space-y-3 pt-2">
-            <h3 className="text-xl font-bold tracking-tight text-base-content">Key Features &amp; Highlights</h3>
+            <h2 className="text-xl font-bold tracking-tight text-base-content">Key Features &amp; Highlights</h2>
             <ul className="list-disc list-inside space-y-2 text-base-content/85 leading-relaxed text-base">
               {hobby.highlights.map((highlight, index) => (
                 <li key={index} className="pl-1">

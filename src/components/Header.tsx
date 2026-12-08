@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ThemeController } from './ThemeController';
+import type { BreadcrumbItem } from '../types';
 import githubIconDark from '../assets/images/github/resized_GitHub_Invertocat_Black.png';
 import githubIconLight from '../assets/images/github/resized_GitHub_Invertocat_White.png';
 import linkedinIconDark from '../assets/images/github/resized_InBug-Black.png';
@@ -13,14 +14,23 @@ type HeaderProps = {
   title: string;
   subtitle: string;
   links: NavLink[];
+  breadcrumbs: BreadcrumbItem[];
+  isHomePage: boolean;
   theme: 'light' | 'dark';
   onThemeChange: (theme: 'light' | 'dark') => void;
 };
 
-export function Header({ title, subtitle, links, theme, onThemeChange }: HeaderProps) {
+export function Header({
+  title,
+  subtitle,
+  links,
+  breadcrumbs,
+  isHomePage,
+  theme,
+  onThemeChange
+}: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isHomePage = window.location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,7 +75,7 @@ export function Header({ title, subtitle, links, theme, onThemeChange }: HeaderP
               height={32}
               className="h-8 w-8 rounded-lg object-cover shadow-sm ring-1 ring-base-content/10"
             />
-            <span className="hidden sm:inline">Axyl Carefoot-Schulz</span>
+            <span className="hidden xl:inline whitespace-nowrap">Axyl Carefoot-Schulz</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -74,7 +84,7 @@ export function Header({ title, subtitle, links, theme, onThemeChange }: HeaderP
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1.5 rounded-full text-sm font-medium text-base-content/85 hover:text-primary hover:bg-base-200/80 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap text-base-content/85 hover:text-primary hover:bg-base-200/80 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {link.label}
               </a>
@@ -189,9 +199,33 @@ export function Header({ title, subtitle, links, theme, onThemeChange }: HeaderP
           <div className="container mx-auto px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
+                {breadcrumbs.length > 0 && (
+                  <nav aria-label="Breadcrumb" className="mb-2">
+                    <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-base-content/60">
+                      {breadcrumbs.map((item, index) => (
+                        <li key={`${item.href}-${item.label}`} className="flex items-center gap-1.5">
+                          {index > 0 && (
+                            <span aria-hidden="true" className="text-base-content/35">
+                              /
+                            </span>
+                          )}
+                          {item.current ? (
+                            <span aria-current="page" className="text-base-content/80">
+                              {item.label}
+                            </span>
+                          ) : (
+                            <a href={item.href} className="hover:text-primary hover:underline">
+                              {item.label}
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+                <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
                   {title}
-                </h1>
+                </p>
                 {subtitle && (
                   <p className="mt-1 text-sm text-base-content/75 max-w-3xl leading-relaxed">
                     {subtitle}

@@ -5,6 +5,12 @@ export type CardItem = {
   tags?: string[];
 };
 
+export type BreadcrumbItem = {
+  label: string;
+  href: string;
+  current?: boolean;
+};
+
 export type ProjectCaseStudy = {
   overview: string;
   problem: string;
@@ -14,6 +20,7 @@ export type ProjectCaseStudy = {
   keyDecisions?: { title: string; description: string }[];
   challenges?: { title: string; description: string }[];
   results?: string[];
+  limitations?: string[];
 };
 
 export type Project = {
@@ -23,16 +30,30 @@ export type Project = {
   longDescription?: string | string[];
   description?: string;
   highlights?: string[];
+  highlight?: string;
+  demoNote?: string;
   projectUrl?: string;
   githubUrl?: string;
   demoUrl?: string;
   demoLabel?: string;
+  appStoreUrl?: string;
   playStoreUrl?: string;
   downloadUrl?: string;
   videoUrl?: string;
   pdfUrl?: string;
   thumbnail?: string;
   gallery?: { src: string; caption?: string }[];
+  storeRankings?: {
+    rank: string;
+    label: string;
+    region: string;
+    src: string;
+    caption?: string;
+  }[];
+  traction?: {
+    asOf: string;
+    items: { value: string; label: string }[];
+  };
   caseStudy?: ProjectCaseStudy;
   section: 'featured' | 'other';
   tags: string[];

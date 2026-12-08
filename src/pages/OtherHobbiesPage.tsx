@@ -17,7 +17,7 @@ export function OtherHobbiesPage() {
       <div className="content-card p-6 md:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-primary">Other Hobbies</h2>
+            <h1 className="text-3xl font-extrabold tracking-tight text-primary">Hobbies &amp; Interests</h1>
             <p className="mt-2 text-base text-base-content/85 max-w-2xl leading-relaxed">
               Explore additional personal pursuits, athletics, nature observation, and creative interests outside of software.
             </p>
@@ -27,6 +27,7 @@ export function OtherHobbiesPage() {
           </a>
         </div>
       </div>
+      <h2 className="sr-only">All hobbies and interests</h2>
       <CardGrid items={items} grid />
     </main>
   );

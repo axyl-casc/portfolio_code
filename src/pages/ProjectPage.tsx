@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from 'react';
+import { projects } from '../projects';
 import type { Project } from '../types';
 import { getTagHue } from '../utils/tagColors';
-import { tagPath } from '../utils/tags';
+import { tagPath, tagsMatch } from '../utils/tags';
 import { FadeImage } from '../components/FadeImage';
 
 export function ProjectPage({ project }: { project: Project }) {
@@ -11,6 +12,13 @@ export function ProjectPage({ project }: { project: Project }) {
 
   const backHref = project.section === 'other' ? '/other_projects' : '/#projects';
   const backLabel = project.section === 'other' ? '← Back to Other Projects' : '← Back to Featured Projects';
+  const relatedProjects = projects
+    .filter(
+      (item) =>
+        item.slug !== project.slug &&
+        item.tags.some((tag) => project.tags.some((projectTag) => tagsMatch(projectTag, tag)))
+    )
+    .slice(0, 3);
 
   const paragraphs: string[] = Array.isArray(project.longDescription)
     ? project.longDescription
@@ -37,10 +45,13 @@ export function ProjectPage({ project }: { project: Project }) {
     <main id="main-content" className="site-main flex-1 space-y-10 py-6" tabIndex={-1}>
       {/* Top Header Card */}
       <section className="max-w-5xl mx-auto content-card p-6 sm:p-10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-          <div className="space-y-3">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div className="space-y-3 min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <a href={backHref} className="text-xs font-semibold text-primary hover:underline">
+              <a
+                href={backHref}
+                className="shrink-0 whitespace-nowrap text-xs font-semibold text-primary hover:underline"
+              >
                 {backLabel}
               </a>
               {project.section === 'featured' && (
@@ -56,7 +67,7 @@ export function ProjectPage({ project }: { project: Project }) {
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0 self-start">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:justify-end">
             {liveUrl ? (
               <a
                 href={liveUrl}
@@ -64,7 +75,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 rel="noreferrer"
                 className="btn btn-primary btn-sm sm:btn-md rounded-full px-6 shadow-md"
               >
-                {project.demoLabel || 'Live Project ↗'}
+                {project.demoLabel || 'Live Project'} ↗
               </a>
             ) : project.githubUrl ? (
               <a
@@ -90,6 +101,17 @@ export function ProjectPage({ project }: { project: Project }) {
                 </span>
               </a>
             ) : null}
+
+            {project.appStoreUrl && (
+              <a
+                href={project.appStoreUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-neutral btn-sm sm:btn-md rounded-full px-6 shadow-md font-semibold"
+              >
+                App Store ↗
+              </a>
+            )}
 
             {project.playStoreUrl && (
               <a
@@ -150,6 +172,28 @@ export function ProjectPage({ project }: { project: Project }) {
             )}
           </div>
         </div>
+
+        {project.demoNote && (
+          <p className="text-xs text-base-content/60 leading-snug">{project.demoNote}</p>
+        )}
+
+        {/* Traction */}
+        {project.traction && project.traction.items.length > 0 && (
+          <div className="space-y-1.5 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {project.traction.items.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-base-content/10 bg-base-200/50 p-3 text-center"
+                >
+                  <div className="text-xl font-extrabold text-primary">{item.value}</div>
+                  <div className="text-[11px] text-base-content/70 leading-tight mt-0.5">{item.label}</div>
+                </div>
+              ))}
+            </div>
+            <p className="text-[11px] text-base-content/60">Figures as of {project.traction.asOf}.</p>
+          </div>
+        )}
 
         {/* Tags */}
         {project.tags && project.tags.length > 0 && (
@@ -229,6 +273,66 @@ export function ProjectPage({ project }: { project: Project }) {
         </section>
       )}
 
+      {/* App Store Peak Rankings */}
+      {project.storeRankings && project.storeRankings.length > 0 && (
+        <section className="max-w-5xl mx-auto content-card p-6 sm:p-8 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-base-content/10 pb-3">
+            <div className="min-w-0 flex-1 space-y-1">
+              <h2 className="text-xl font-bold text-primary">App Store Peak Rankings</h2>
+              <p className="text-sm text-base-content/70 leading-relaxed">
+                Peak positions reached in December 2026. Compiled continues to chart in Canada&apos;s paid App Store rankings.
+              </p>
+            </div>
+            <span className="badge badge-outline text-xs whitespace-nowrap py-2 px-3 h-auto leading-tight shrink-0 font-medium">
+              Dec 2026
+            </span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {project.storeRankings.map((ranking) => (
+              <figure
+                key={`${ranking.region}-${ranking.rank}`}
+                className="flex flex-col gap-3 rounded-2xl border border-base-content/10 bg-base-200/40 p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="badge badge-primary badge-sm font-semibold whitespace-nowrap py-1.5 px-2.5 h-auto leading-tight">
+                    Peak
+                  </span>
+                  <span className="badge badge-outline badge-sm whitespace-nowrap">{ranking.region}</span>
+                </div>
+
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-3xl font-extrabold tracking-tight text-primary">{ranking.rank}</span>
+                  <span className="text-sm font-semibold text-base-content">{ranking.label}</span>
+                </div>
+
+                <a
+                  href={ranking.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block rounded-xl border border-base-content/10 bg-base-300/20 p-2 transition-colors hover:border-primary/40"
+                  aria-label={`View full-size App Store ranking screenshot for ${ranking.label} (${ranking.region})`}
+                  title="View full-size screenshot"
+                >
+                  <FadeImage
+                    src={ranking.src}
+                    alt={`App Store Top Downloaded Paid Apps chart showing Compiled ranked ${ranking.rank} in ${ranking.label} (${ranking.region})`}
+                    wrapperClassName="flex w-full items-center justify-center"
+                    className="h-auto w-auto max-h-[60vh] max-w-full object-contain rounded-lg sm:max-h-[620px]"
+                  />
+                </a>
+
+                {ranking.caption && (
+                  <figcaption className="text-center text-[11px] sm:text-xs text-base-content/65 leading-relaxed">
+                    {ranking.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* YouTube Video Embed (if available) */}
       {youtubeEmbedUrl && (
         <section className="max-w-5xl mx-auto content-card p-6 sm:p-8 space-y-4">
@@ -238,6 +342,7 @@ export function ProjectPage({ project }: { project: Project }) {
               src={youtubeEmbedUrl}
               title={`${project.title} Video`}
               className="w-full h-full"
+              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -374,6 +479,20 @@ export function ProjectPage({ project }: { project: Project }) {
               </ul>
             </div>
           )}
+          {/* Limitations & Next Steps */}
+          {project.caseStudy.limitations && project.caseStudy.limitations.length > 0 && (
+            <div className="content-card p-6 sm:p-8 space-y-3 border-base-content/20">
+              <h2 className="text-xl font-bold text-base-content">Limitations &amp; Next Steps</h2>
+              <ul className="space-y-2 text-sm sm:text-base text-base-content/85 leading-relaxed">
+                {project.caseStudy.limitations.map((limitation, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-base-content/50 font-bold">→</span>
+                    <span>{limitation}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       ) : (
         /* Standard Project Description & Highlights for other projects */
@@ -401,6 +520,32 @@ export function ProjectPage({ project }: { project: Project }) {
               </ul>
             </div>
           )}
+        </section>
+      )}
+
+      {/* Related Projects */}
+      {relatedProjects.length > 0 && (
+        <section className="max-w-5xl mx-auto content-card p-6 sm:p-8 space-y-4">
+          <div className="border-b border-base-content/10 pb-3">
+            <h2 className="text-xl font-bold text-primary">Related Projects</h2>
+            <p className="mt-1 text-sm text-base-content/70">
+              Other work that shares technologies or themes with {project.title}.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {relatedProjects.map((related) => (
+              <a
+                key={related.slug}
+                href={`/projects/${related.slug}`}
+                className="rounded-xl border border-base-content/10 bg-base-200/50 p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-base-200"
+              >
+                <h3 className="font-bold text-base text-base-content">{related.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-base-content/70 line-clamp-3">
+                  {related.shortDescription}
+                </p>
+              </a>
+            ))}
+          </div>
         </section>
       )}
 

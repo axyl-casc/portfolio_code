@@ -1,59 +1,29 @@
-import { projects } from '../projects';
-import { hobbies } from '../hobbies';
-import { experienceItems } from '../experience';
-import { educationItems } from '../education';
 import type { CardItem } from '../types';
 import { CardGrid } from '../components/CardGrid';
-import { normalizeTag, tagsMatch } from '../utils/tags';
+import { getTagEntries } from '../tagRegistry';
+import { normalizeTag } from '../utils/tags';
 
 export function TagPage({ tag }: { tag: string }) {
   const displayTag = normalizeTag(tag);
-  const projectLinks: CardItem[] = projects
-    .filter((item) => item.tags.some((itemTag) => tagsMatch(itemTag, tag)))
-    .map((item) => ({
-      title: item.title,
-      description: item.shortDescription || item.description || '',
-      href: `/projects/${item.slug}`,
-      tags: item.tags
-    }));
-
-  const hobbyLinks: CardItem[] = hobbies
-    .filter((item) => item.tags.some((itemTag) => tagsMatch(itemTag, tag)))
-    .map((item) => ({
-      title: item.title,
-      description: item.shortDescription || item.description || '',
-      href: `/hobbies/${item.slug}`,
-      tags: item.tags
-    }));
-
-  const experienceLinks: CardItem[] = experienceItems
-    .filter((item) => item.tags.some((itemTag) => tagsMatch(itemTag, tag)))
-    .map((item) => ({
-      title: item.title,
-      description: item.meta,
-      href: '/#experience',
-      tags: item.tags
-    }));
-
-  const educationLinks: CardItem[] = educationItems
-    .filter((item) => item.tags.some((itemTag) => tagsMatch(itemTag, tag)))
-    .map((item) => ({
-      title: item.title,
-      description: item.meta,
-      href: '/#education',
-      tags: item.tags
-    }));
-
-  const items = [...projectLinks, ...experienceLinks, ...educationLinks, ...hobbyLinks];
+  const entries = getTagEntries(tag);
+  const items: CardItem[] = entries.map((entry) => ({
+    title: entry.title,
+    description: entry.description,
+    href: entry.href,
+    tags: entry.tags
+  }));
 
   return (
     <main id="main-content" className="site-main flex-1 space-y-8" tabIndex={-1}>
       <div className="content-card p-6 md:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-primary">Tagged: {displayTag}</h2>
-            <p className="mt-2 text-base text-base-content/85">
-              Found {items.length} related {items.length === 1 ? 'item' : 'items'}.
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">Topic</p>
+            <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-primary">
+              {`Projects & experience tagged "${displayTag}"`}
+            </h1>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-base-content/85">
+              {`Explore ${items.length} related ${items.length === 1 ? 'item' : 'items'} from Axyl Carefoot-Schulz, an applied AI software engineer in Calgary.`}
             </p>
           </div>
           <a href="/" className="btn btn-outline btn-sm rounded-full self-start md:self-center">
@@ -61,6 +31,8 @@ export function TagPage({ tag }: { tag: string }) {
           </a>
         </div>
       </div>
+
+      <h2 className="sr-only">Related projects, experience, education, hobbies, and technologies</h2>
 
       {items.length > 0 ? (
         <CardGrid items={items} grid />
@@ -70,4 +42,3 @@ export function TagPage({ tag }: { tag: string }) {
     </main>
   );
 }
-

@@ -8,18 +8,41 @@ import { ProjectPage } from './pages/ProjectPage';
 import { HobbyPage } from './pages/HobbyPage';
 import { TagPage } from './pages/TagPage';
 import { TechStackPage } from './pages/TechStackPage';
-import { projects } from './projects';
-import { hobbies } from './hobbies';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { resolveRoute } from './router';
+import { getBreadcrumbs, getSeo } from './seo';
 
-function App() {
+type AppProps = {
+  path?: string;
+};
+
+function App({ path }: AppProps) {
+  const currentPath = path ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const route = resolveRoute(currentPath);
+  const seo = getSeo(route);
+  const breadcrumbs = getBreadcrumbs(route);
+
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const stored = localStorage.getItem('page-theme');
-    return stored === 'light' ? 'light' : 'dark';
+    if (typeof window === 'undefined') {
+      return 'dark';
+    }
+
+    try {
+      const stored = localStorage.getItem('page-theme');
+      return stored === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('page-theme', theme);
+
+    try {
+      localStorage.setItem('page-theme', theme);
+    } catch {
+      // Storage can be unavailable in private browsing or restricted contexts.
+    }
   }, [theme]);
 
   const handleThemeChange = (nextTheme: 'light' | 'dark') => {
@@ -32,11 +55,15 @@ function App() {
       flushSync(() => {
         setTheme(nextTheme);
         document.documentElement.setAttribute('data-theme', nextTheme);
-        localStorage.setItem('page-theme', nextTheme);
+
+        try {
+          localStorage.setItem('page-theme', nextTheme);
+        } catch {
+          // Storage can be unavailable in private browsing or restricted contexts.
+        }
       });
     });
   };
-
 
   useEffect(() => {
     const scrollToHashTarget = () => {
@@ -68,84 +95,89 @@ function App() {
     return () => {
       window.removeEventListener('hashchange', scrollToHashTarget);
     };
-  }, [window.location.pathname]);
+  }, [currentPath]);
 
-  const path = window.location.pathname;
-  const isOtherProjects = path.includes('other_projects');
-  const isOtherHobbies = path.includes('other_hobbies');
-  const isTechStack = path.includes('tech-stack') || path.includes('tech_stack') || path.includes('techstack');
-  const projectMatch = path.match(/^\/projects\/([^/]+)\/?$/);
-  const hobbyMatch = path.match(/^\/hobbies\/([^/]+)\/?$/);
-  const tagMatch = path.match(/^\/tags\/([^/]+)\/?$/);
-  const project = projectMatch
-    ? projects.find(
-        (item) =>
-          item.slug === projectMatch[1] ||
-          (item.slug === 'assembly-board-game' && (projectMatch[1] === 'compiled' || projectMatch[1] === 'compiled-game'))
-      )
-    : undefined;
-  const hobby = hobbyMatch ? hobbies.find((item) => item.slug === hobbyMatch[1]) : undefined;
-  const tag = tagMatch ? decodeURIComponent(tagMatch[1]) : undefined;
+  const layoutProps = {
+    path: route.canonicalPath,
+    seo,
+    breadcrumbs,
+    theme,
+    onThemeChange: handleThemeChange
+  };
 
-  if (isTechStack) {
+  if (route.kind === 'tech-stack') {
     return (
       <Layout
-        title="Tech Stacks"
+        {...layoutProps}
+        title="Tech Stack"
         subtitle="Frontend, Backend, Database, and Server technologies powering my software."
-        theme={theme}
-        onThemeChange={handleThemeChange}
       >
         <TechStackPage />
       </Layout>
     );
   }
 
-  if (project) {
+  if (route.kind === 'project') {
     return (
-      <Layout title="Project" subtitle="Project details and links." theme={theme} onThemeChange={handleThemeChange}>
-        <ProjectPage project={project} />
+      <Layout
+        {...layoutProps}
+        title={route.project.title}
+        subtitle={route.project.highlight || 'Project case study.'}
+      >
+        <ProjectPage project={route.project} />
       </Layout>
     );
   }
 
-  if (hobby) {
+  if (route.kind === 'hobby') {
     return (
-      <Layout title="Hobbies" subtitle="Details and links for hobbies." theme={theme} onThemeChange={handleThemeChange}>
-        <HobbyPage hobby={hobby} />
+      <Layout {...layoutProps} title={route.hobby.title} subtitle="Hobby details and links.">
+        <HobbyPage hobby={route.hobby} />
       </Layout>
     );
   }
 
-  if (isOtherProjects) {
+  if (route.kind === 'projects') {
     return (
-      <Layout title="Projects" subtitle="Explore my other projects." theme={theme} onThemeChange={handleThemeChange}>
+      <Layout {...layoutProps} title="Projects" subtitle="Explore my other projects.">
         <OtherProjectsPage />
       </Layout>
     );
   }
 
-  if (tag) {
+  if (route.kind === 'tag') {
     return (
-      <Layout title="Tags" subtitle="Explore everything related to a specific tag." theme={theme} onThemeChange={handleThemeChange}>
-        <TagPage tag={tag} />
+      <Layout
+        {...layoutProps}
+        title={`Tag: ${route.tag}`}
+        subtitle={`Projects, experience, and technologies tagged ${route.tag}.`}
+      >
+        <TagPage tag={route.tag} />
       </Layout>
     );
   }
 
-  if (isOtherHobbies) {
+  if (route.kind === 'hobbies') {
     return (
-      <Layout title="Hobbies" subtitle="Explore my other hobbies." theme={theme} onThemeChange={handleThemeChange}>
+      <Layout {...layoutProps} title="Hobbies" subtitle="Explore my other hobbies.">
         <OtherHobbiesPage />
+      </Layout>
+    );
+  }
+
+  if (route.kind === 'not-found') {
+    return (
+      <Layout {...layoutProps} title="Page not found" subtitle="The page you requested could not be found.">
+        <NotFoundPage />
       </Layout>
     );
   }
 
   return (
     <Layout
+      {...layoutProps}
       title="Axyl Carefoot-Schulz"
-      subtitle="Software Developer | Building Scalable and User Focused Applications | Full Stack Development"
-      theme={theme}
-      onThemeChange={handleThemeChange}
+      subtitle="Applied AI Software Engineer · Shipped Products on Steam, App Store & Google Play · Full-Stack & Systems"
     >
       <HomePage />
     </Layout>

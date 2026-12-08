@@ -3,17 +3,11 @@ import { ProjectCard } from "../components/ProjectCard";
 import { projects } from "../projects";
 import { experienceItems } from "../experience";
 import { educationItems, type EducationItem } from "../education";
+import { hobbies } from "../hobbies";
 import { getTagHue } from "../utils/tagColors";
 import { tagPath } from "../utils/tags";
 import resumeUrl from "../assets/Axyl - Resume.pdf?url";
-
-const profilePictures = Object.values(
-  import.meta.glob("../assets/images/pfp/*.{jpg,jpeg,JPG,JPEG,png,PNG}", {
-    eager: true,
-    import: "default",
-    query: "?url"
-  })
-) as string[];
+import profilePicture from "../assets/images/pfp/resized_pfp.jpeg";
 
 function DegreePreview({ diploma }: { diploma: NonNullable<EducationItem["diploma"]> }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -68,19 +62,17 @@ function DegreePreview({ diploma }: { diploma: NonNullable<EducationItem["diplom
 }
 
 export function HomePage() {
-  const [profilePicture] = useState(() => {
-    if (profilePictures.length === 0) return "";
-    const randomIndex = Math.floor(Math.random() * profilePictures.length);
-    return profilePictures[randomIndex];
-  });
-  const [isProfileLoaded, setIsProfileLoaded] = useState(false);
+  const [isProfileLoaded, setIsProfileLoaded] = useState(
+    () =>
+      typeof document === 'undefined' ||
+      document.documentElement.dataset.prerendered === 'true'
+  );
 
   const featuredProjects = projects.filter((p) => p.section === "featured");
   const flagshipProject = featuredProjects.find((p) => p.slug === "beginner-go-ai-game");
   const otherFeatured = featuredProjects.filter((p) => p.slug !== "beginner-go-ai-game");
 
-  // Filter education: Mount Royal University only
-  const mruEducation = educationItems.filter((item) =>
+  const homeEducation = educationItems.filter((item) =>
     item.title.toLowerCase().includes("bachelor") || item.meta.toLowerCase().includes("mount royal")
   );
 
@@ -97,7 +89,7 @@ export function HomePage() {
           <div className="space-y-6 max-w-2xl">
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
-              Software Developer · Calgary, Alberta
+              Applied AI Software Engineer · Calgary, Alberta
             </div>
 
             {/* Main heading */}
@@ -109,9 +101,29 @@ export function HomePage() {
 
             {/* Grounded pitch */}
             <p className="text-base sm:text-lg text-base-content/85 leading-relaxed">
-              I build full-stack applications, developer tools, interactive software, and applied AI systems.
-              Computer Science graduate from Mount Royal University with a Mathematics cognate.
+              I build and ship applied-AI products: an explainable Go engine with an on-device LLM on Steam,
+              a commercial iOS and Android strategy game on the App Store and Google Play, and a real-time
+              multi-user web service. BSc Computer Science (Mount Royal University, 2026) with a Mathematics
+              cognate. Open to applied AI, AI systems, R&amp;D, and full-stack product roles in Calgary or remote.
             </p>
+
+            {/* Shipped traction strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              {[
+                { value: "2", label: "Commercial products shipped" },
+                { value: "#5", label: "Peak — Apple Canada Education Top Paid" },
+                { value: "~40", label: "Monthly active players (Compiled)" },
+                { value: "2", label: "Research presentations" }
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-base-content/10 bg-base-200/50 p-3 text-center"
+                >
+                  <div className="text-xl font-extrabold text-primary">{stat.value}</div>
+                  <div className="text-[11px] text-base-content/70 leading-tight mt-0.5">{stat.label}</div>
+                </div>
+              ))}
+            </div>
 
             {/* Quick Core Tech Strip */}
             <div className="space-y-2 pt-1">
@@ -143,19 +155,10 @@ export function HomePage() {
             {/* Strong CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <a
-                href="#projects"
-                className="btn btn-primary rounded-full px-6 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 gap-2 group"
-              >
-                <span>View Projects</span>
-                <span className="text-xs transition-transform duration-200 group-hover:translate-y-0.5">
-                  ↓
-                </span>
-              </a>
-              <a
                 href="https://github.com/axyl-casc"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline rounded-full px-6 font-medium gap-2 border-base-content/25 text-base-content hover:bg-base-200 hover:text-base-content hover:border-base-content/50 transition-all shadow-sm hover:shadow hover:-translate-y-0.5 group"
+                className="btn btn-outline hero-cta rounded-full px-6 font-medium gap-2 border-base-content/25 text-base-content hover:bg-base-200 hover:text-base-content hover:border-base-content/50 transition-all shadow-sm hover:shadow hover:-translate-y-0.5 group"
               >
                 <svg
                   className="w-4 h-4 fill-current shrink-0"
@@ -177,12 +180,27 @@ export function HomePage() {
                 href={resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-ghost rounded-full px-6 font-semibold text-primary hover:bg-primary/10 border border-primary/30 hover:border-primary/60 transition-all shadow-sm hover:shadow hover:-translate-y-0.5 gap-2 group"
+                className="btn btn-ghost hero-cta rounded-full px-6 font-semibold text-primary hover:bg-primary/10 border border-primary/30 hover:border-primary/60 transition-all shadow-sm hover:shadow hover:-translate-y-0.5 gap-2 group"
               >
                 <span>Résumé (PDF)</span>
                 <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   ↗
                 </span>
+              </a>
+              <a
+                href="mailto:axylschulz0@gmail.com"
+                className="btn btn-outline hero-cta rounded-full px-6 font-medium gap-2 border-base-content/25 text-base-content hover:bg-base-200 hover:text-base-content hover:border-base-content/50 transition-all shadow-sm hover:shadow hover:-translate-y-0.5"
+              >
+                <span>Email Me</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/axyl-carefoot-schulz-7b3024200/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost hero-cta rounded-full px-6 font-medium text-base-content/85 hover:bg-base-200 hover:text-base-content transition-all hover:-translate-y-0.5 gap-2"
+              >
+                <span>LinkedIn</span>
+                <span className="text-xs">↗</span>
               </a>
             </div>
           </div>
@@ -194,10 +212,12 @@ export function HomePage() {
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-primary to-accent opacity-40 blur-lg transition duration-500 group-hover:opacity-75" />
                 <img
                   src={profilePicture}
-                  alt="Axyl Carefoot-Schulz"
+                  alt="Axyl Carefoot-Schulz, Applied AI Software Engineer"
+                  width={146}
+                  height={146}
                   className={`relative h-40 w-40 sm:h-48 sm:w-48 rounded-full object-cover border-4 border-base-100 shadow-2xl transition-all duration-500 ${isProfileLoaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-95"
                     }`}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   onLoad={() => setIsProfileLoaded(true)}
                 />
@@ -218,7 +238,7 @@ export function HomePage() {
               Featured Projects
             </h2>
             <p className="mt-1 text-base text-base-content/75 max-w-2xl leading-relaxed">
-              Flagship software across applied AI, real-time web applications, mathematical computing, and low-level systems.
+              Shipped products and systems: applied AI, real-time multi-user services, a company-internal platform, commercial mobile, and presented research.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -313,16 +333,25 @@ export function HomePage() {
               <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center font-bold text-lg">
                 ⚡
               </div>
-              <h3 className="text-lg font-bold text-base-content">LLM APIs &amp; Developer Tooling</h3>
+              <h3 className="text-lg font-bold text-base-content">On-Device LLM in a Shipped Product</h3>
               <p className="text-sm text-base-content/85 leading-relaxed">
-                Building workflows with Claude, OpenAI, and Gemini APIs, structured schema outputs, and prompt architectures. Daily power-user leveraging modern AI assistants (Cursor, Cline, Gemini, Antigravity, Claude, Codex) for accelerated code delivery and automated testing.
+                Companion Baduk ships with a local language model, used with neural network engines to explain Go moves in plain language. Inference stays on-device with no cloud API costs, and generative AI use is disclosed on the Steam store page.
               </p>
             </div>
-            <div className="text-xs text-accent font-semibold pt-3 border-t border-base-content/10">
-              Showcase: Agentic Workflows &amp; Tool Integration
-            </div>
+            <a
+              href="https://axyl-casc.github.io/CompanionBadukWebsite/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-accent font-semibold pt-3 border-t border-base-content/10 hover:underline"
+            >
+              Showcase: Companion Baduk ↗
+            </a>
           </div>
         </div>
+
+        <p className="text-xs text-base-content/60 leading-relaxed">
+          Workflow: I draft code with AI assistants (Cursor, Claude, OpenCode), then verify with type-checks, automated tests where they exist, and manual review before shipping.
+        </p>
       </section>
 
       {/* ─── TECHNICAL SKILLS (STREAMLINED HIERARCHY) ─── */}
@@ -336,14 +365,14 @@ export function HomePage() {
               Technical Skills
             </h2>
             <p className="mt-1 text-base text-base-content/75 max-w-2xl leading-relaxed">
-              Structured into core production strengths, supporting application frameworks, and additional language experience.
+              Every entry is tied to evidence (shipped projects, coursework, or honest familiarity) instead of self-assigned star ratings.
             </p>
           </div>
           <a
             href="/tech-stack"
             className="btn btn-outline btn-primary btn-sm rounded-full self-start sm:self-auto shrink-0"
           >
-            Interactive Tech Stacks (Ratings) →
+            Interactive Tech Stacks →
           </a>
         </div>
 
@@ -359,6 +388,29 @@ export function HomePage() {
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {["TypeScript", "JavaScript", "Python", "C / C++", "SQL", "React", "Node.js"].map((t) => (
+                <a
+                  key={t}
+                  href={tagPath(t)}
+                  className="tag-badge"
+                  style={{ "--tag-hue": getTagHue(t) } as CSSProperties}
+                >
+                  {t}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Applied AI & Research */}
+          <div className="content-card p-6 space-y-3 border-secondary/30">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-secondary">Applied AI &amp; Research</h3>
+              <span className="badge badge-secondary badge-xs">Shipped + Presented</span>
+            </div>
+            <p className="text-xs text-base-content/75">
+              Engineered AI systems and presented mathematical research:
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {["Applied AI", "On-device LLM", "Monte Carlo Search", "Heuristic Evaluation", "NumPy", "SymPy", "Matplotlib"].map((t) => (
                 <a
                   key={t}
                   href={tagPath(t)}
@@ -398,7 +450,7 @@ export function HomePage() {
               Application servers, API design, IPC, and real-time synchronization:
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {["Node.js", "Express.js", "Flask", "REST APIs", "IPC", "WebSockets", "Async I/O"].map((t) => (
+              {["Node.js", "Express.js", "Socket.IO", "REST APIs", "IPC", "WebSockets"].map((t) => (
                 <a
                   key={t}
                   href={tagPath(t)}
@@ -418,7 +470,7 @@ export function HomePage() {
               Relational schemas, query optimization, local storage, and mathematical data:
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {["SQLite", "MySQL", "Supabase", "NumPy", "SymPy", "Matplotlib", "Relational Modeling"].map((t) => (
+              {["SQLite", "MySQL", "Supabase (Postgres)", "NumPy", "SymPy", "Matplotlib", "Relational Modeling"].map((t) => (
                 <a
                   key={t}
                   href={tagPath(t)}
@@ -438,7 +490,7 @@ export function HomePage() {
               Build workflows, CI/CD automation, version hygiene, and environments:
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {["Git", "GitHub Actions", "Linux / POSIX", "CI/CD", "Vite", "VS Code", "Shell Scripting"].map((t) => (
+              {["Git", "GitHub Pages", "Linux / POSIX", "Vite", "VS Code", "Shell Scripting"].map((t) => (
                 <a
                   key={t}
                   href={tagPath(t)}
@@ -451,14 +503,14 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Additional Experience */}
+          {/* Testing & Verification */}
           <div className="content-card p-6 space-y-3">
-            <h3 className="text-base font-bold text-base-content">Additional Languages &amp; Systems</h3>
+            <h3 className="text-base font-bold text-base-content">Testing &amp; Verification</h3>
             <p className="text-xs text-base-content/75">
-              Academic and domain-specific languages and low-level architectures:
+              Automated checks that exist today, linked to their source:
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {["Java", "C#", "68000 Assembly", "Haskell", "PHP", "R", "Prolog", "Visual Basic"].map((t) => (
+              {["Automated Testing", "Node.js Test Runner", "TypeScript"].map((t) => (
                 <a
                   key={t}
                   href={tagPath(t)}
@@ -469,7 +521,16 @@ export function HomePage() {
                 </a>
               ))}
             </div>
+            <a
+              href="https://github.com/axyl-casc/GoGuesser/tree/main/test"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-primary font-semibold hover:underline"
+            >
+              GoGuesser node --test suite ↗
+            </a>
           </div>
+
         </div>
       </section>
 
@@ -506,7 +567,7 @@ export function HomePage() {
                   </>
                 ) : item.title.includes("Tutor") ? (
                   <>
-                    <li>• Taught core programming fundamentals and computational thinking in Python, SQL, and Java to students from beginner to intermediate levels.</li>
+                    <li>• Taught Python, SQL, and Java to 1–5 students per session (ages 10–30), from beginner to intermediate levels.</li>
                     <li>• Designed personalized coding exercises, debugging challenges, and structured lesson plans emphasizing practical software engineering habits.</li>
                     <li>• Guided students through hands-on project implementations, logical reasoning, and algorithm troubleshooting to build technical confidence and independence.</li>
                     <li>• Translated abstract computer science topics into clear, interactive, and approachable demonstrations.</li>
@@ -547,7 +608,7 @@ export function HomePage() {
         </div>
 
         <div className="space-y-6">
-          {mruEducation.map((item) => (
+          {homeEducation.map((item) => (
             <div key={item.title} className="content-card p-6 sm:p-8 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                 <h3 className="text-xl font-bold text-base-content">{item.title}</h3>
@@ -556,18 +617,24 @@ export function HomePage() {
 
               <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                 <div className="flex-1 space-y-2.5 text-sm text-base-content/85 leading-relaxed">
-                  <p>
-                    • <strong>Degree &amp; Cognate:</strong> Bachelor of Science in Computer Science with a Mathematics cognate focused on linear algebra, statistics, graph theory, and network science.
-                  </p>
-                  <p>
-                    • <strong>Senior Capstone:</strong> Designed and developed Companion Baduk, an explainable Go AI desktop application coupling heuristic evaluation with Monte Carlo search.
-                  </p>
-                  <p>
-                    • <strong>Research &amp; Presentations:</strong> Presented exploratory mathematical data analysis and regression replication at Mount Royal University Research Days and the Alberta Mathematics Dialogue (AMD / PIMS).
-                  </p>
-                  <p>
-                    • <strong>Coursework Highlights:</strong> Operating Systems, Data Structures &amp; Algorithms, Software Engineering, Database Management Systems, Computability Theory, Computer Networks, and Artificial Intelligence.
-                  </p>
+                  {item.diploma ? (
+                    <>
+                      <p>
+                        • <strong>Degree &amp; Cognate:</strong> Bachelor of Science in Computer Science with a Mathematics cognate focused on linear algebra, statistics, graph theory, and network science.
+                      </p>
+                      <p>
+                        • <strong>Senior Capstone:</strong> Designed and developed Companion Baduk, an explainable Go AI desktop application coupling heuristic evaluation with Monte Carlo search.
+                      </p>
+                      <p>
+                        • <strong>Research &amp; Presentations:</strong> Presented exploratory mathematical data analysis and regression replication at Mount Royal University Research Days and the Alberta Mathematics Dialogue (AMD / PIMS).
+                      </p>
+                      <p>
+                        • <strong>Coursework Highlights:</strong> Operating Systems, Data Structures &amp; Algorithms, Software Engineering, Database Management Systems, Computability Theory, Computer Networks, and Artificial Intelligence.
+                      </p>
+                    </>
+                  ) : (
+                    item.details.map((detail) => <p key={detail}>• {detail}</p>)
+                  )}
                 </div>
 
                 {item.diploma && <DegreePreview diploma={item.diploma} />}
@@ -610,11 +677,34 @@ export function HomePage() {
             Recently, I&apos;ve focused on building and shipping interactive software, including an explainable Go AI, web applications, and developer tools. I enjoy working across the stack, whether that means designing responsive interfaces, tuning search algorithms, or debugging low-level hardware interactions.
           </p>
 
-          <div className="pt-3 border-t border-base-content/10">
-            <p className="text-sm font-medium text-base-content/80">
-              <span className="font-bold text-base-content">Outside of code:</span> Baduk, bouldering, bird photography, hockey.
-            </p>
+          <p>
+            I ship commercial products end to end: store listings, pricing, localization in eight languages, Early Access roadmaps, and player feedback loops across Steam, the App Store, and Google Play. On the research side, I presented statistical analysis at MRU Research Days and the Alberta Mathematics Dialogue (PIMS).
+          </p>
+        </div>
+      </section>
+
+      {/* ─── BEYOND CODE ─── */}
+      <section id="hobbies" data-reveal className="space-y-6 scroll-mt-24">
+        <div className="border-b border-base-content/10 pb-3">
+          <div className="inline-block text-xs font-bold uppercase tracking-wider text-primary mb-1">
+            Beyond Code
           </div>
+          <h2 className="text-3xl font-extrabold tracking-tight text-base-content">
+            Hobbies &amp; Interests
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {hobbies.map((hobby) => (
+            <a
+              key={hobby.slug}
+              href={`/hobbies/${hobby.slug}`}
+              className="content-card p-5 space-y-2 hover:border-primary/40 transition-all hover:-translate-y-0.5"
+            >
+              <h3 className="font-bold text-base text-base-content">{hobby.title}</h3>
+              <p className="text-xs text-base-content/75 leading-relaxed">{hobby.shortDescription}</p>
+            </a>
+          ))}
         </div>
       </section>
     </main>

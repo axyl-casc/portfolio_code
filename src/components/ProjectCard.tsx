@@ -13,8 +13,12 @@ export function ProjectCard({
 }) {
   const caseStudyHref = `/projects/${project.slug}`;
 
-  // All project cards consistently provide a single clear primary action: Read More
-  const caseStudyLabel = 'Read More →';
+  // All project cards lead with direct demo/source/store actions; Read More opens the case study
+  const caseStudyLabel = (
+    <>
+      Read more<span className="sr-only"> about {project.title}</span> →
+    </>
+  );
 
   return (
     <article
@@ -37,7 +41,7 @@ export function ProjectCard({
             src={project.thumbnail}
             alt={`${project.title} preview`}
             wrapperClassName="h-full w-full overflow-hidden flex items-center justify-center bg-base-300/30"
-            className="max-h-full max-w-full w-auto h-auto object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.03]"
+            className="max-h-full max-w-full w-auto h-auto object-contain p-1.5 rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
             showSkeleton={true}
           />
         ) : project.slug === 'goguesser' ? (
@@ -80,7 +84,7 @@ export function ProjectCard({
               Flagship Project
             </span>
           )}
-          {project.slug === 'goguesser' && (
+          {(project.slug === 'goguesser' || project.slug === 'assembly-board-game') && (
             <span className="badge badge-success font-semibold text-xs shadow-md text-slate-950">
               Shipped App
             </span>
@@ -111,6 +115,25 @@ export function ProjectCard({
             <p className="text-sm text-base-content/85 leading-relaxed">
               {project.shortDescription || project.description}
             </p>
+            {project.highlight && (
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-primary/10 border border-primary/25 font-mono text-[11px] font-semibold text-primary">
+                {project.highlight}
+              </div>
+            )}
+            {project.traction && project.traction.items.length > 0 && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1">
+                {project.traction.items.slice(0, 2).map((item) => (
+                  <span
+                    key={item.label}
+                    className="inline-flex items-baseline gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary"
+                  >
+                    <span className="text-sm font-extrabold">{item.value}</span>
+                    <span className="text-base-content/70">{item.label}</span>
+                  </span>
+                ))}
+                <span className="text-[11px] text-base-content/55">as of {project.traction.asOf}</span>
+              </div>
+            )}
           </div>
 
           {/* Tags */}
@@ -135,14 +158,70 @@ export function ProjectCard({
           )}
         </div>
 
-      {/* Action Footer */}
-      <div className="px-6 pb-6 pt-2 flex items-center border-t border-base-content/10">
-        <a
-          href={caseStudyHref}
-          className="btn btn-primary btn-sm rounded-full font-medium shadow-sm w-full text-center justify-center"
-        >
-          {caseStudyLabel}
-        </a>
+      {/* Action Footer: direct demo / source / store links plus the case study */}
+      <div className="px-6 pb-6 pt-3 border-t border-base-content/10 space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary btn-sm rounded-full font-medium"
+            >
+              {project.demoLabel || 'Live demo'}
+              <span className="sr-only"> for {project.title}</span> ↗
+            </a>
+          )}
+          {project.downloadUrl && (
+            <a
+              href={project.downloadUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-secondary btn-sm rounded-full font-medium"
+            >
+              Steam<span className="sr-only"> listing for {project.title}</span> ↗
+            </a>
+          )}
+          {project.appStoreUrl && (
+            <a
+              href={project.appStoreUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-neutral btn-sm rounded-full font-medium"
+            >
+              App Store<span className="sr-only"> listing for {project.title}</span> ↗
+            </a>
+          )}
+          {project.playStoreUrl && (
+            <a
+              href={project.playStoreUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-accent btn-sm rounded-full font-medium text-slate-950"
+            >
+              Google Play<span className="sr-only"> listing for {project.title}</span> ↗
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline btn-sm rounded-full font-medium"
+            >
+              Source<span className="sr-only"> code for {project.title}</span> ↗
+            </a>
+          )}
+          <a
+            href={caseStudyHref}
+            className="btn btn-ghost btn-sm rounded-full font-medium text-primary ml-auto"
+          >
+            {caseStudyLabel}
+          </a>
+        </div>
+        {project.demoNote && (
+          <p className="text-[11px] text-base-content/60 leading-snug">{project.demoNote}</p>
+        )}
       </div>
     </div>
   </article>

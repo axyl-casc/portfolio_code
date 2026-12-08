@@ -1,5 +1,19 @@
 export type TechCategory = 'frontend' | 'backend' | 'database' | 'server';
 
+export type EvidenceTier = 'shipped' | 'coursework' | 'familiar';
+
+export const TIER_LABELS: Record<EvidenceTier, string> = {
+  shipped: 'Shipped with',
+  coursework: 'Coursework',
+  familiar: 'Familiar'
+};
+
+export const TIER_ORDER: Record<EvidenceTier, number> = {
+  shipped: 0,
+  coursework: 1,
+  familiar: 2
+};
+
 export interface TechProjectRef {
   name: string;
   slug?: string;
@@ -12,8 +26,7 @@ export interface TechItem {
   name: string;
   category: TechCategory;
   badge: string;
-  rating: number; // 1 to 5 stars
-  proficiencyLabel: 'Confident' | 'Advanced' | 'Proficient' | 'Working Knowledge';
+  tier: EvidenceTier;
   description: string;
   highlights: string[];
   projects: TechProjectRef[];
@@ -42,7 +55,7 @@ export const CATEGORIES: CategoryInfo[] = [
   {
     id: 'backend',
     name: 'Backend & Systems',
-    shortDesc: 'Server runtimes, application frameworks, systems programming, algorithms, and applied logic.',
+    shortDesc: 'Server runtimes, application frameworks, AI runtimes, systems programming, and verification.',
     iconSvg: 'M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
     colorClass: 'text-indigo-500 bg-indigo-500/10 border-indigo-500/30',
     accentBorder: 'hover:border-indigo-500/50'
@@ -58,7 +71,7 @@ export const CATEGORIES: CategoryInfo[] = [
   {
     id: 'server',
     name: 'Server & DevOps',
-    shortDesc: 'Web server daemons, cloud hosting platforms, CI/CD automation, and POSIX Linux environments.',
+    shortDesc: 'Cloud hosting, store distribution, self-hosted infrastructure, and POSIX Linux environments.',
     iconSvg: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01',
     colorClass: 'text-amber-500 bg-amber-500/10 border-amber-500/30',
     accentBorder: 'hover:border-amber-500/50'
@@ -72,13 +85,12 @@ export const techItems: TechItem[] = [
     name: 'React',
     category: 'frontend',
     badge: 'Component Library',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Declarative component-driven UI library for single-page applications, custom state management, and modern hooks.',
+    tier: 'shipped',
+    description: 'Component-driven UIs for the portfolio, the Go Library client, the Fancy Pants storefront, and the Infinite Mind wiki: hooks, typed props, and Vite-based builds.',
     highlights: [
-      'React 18 concurrent rendering, hooks, and modular component architectures',
-      'Integration with TypeScript, Vite HMR, and Tailwind/DaisyUI styling systems',
-      'Dynamic single-page application routing and interactive dashboard design'
+      'React 18 hooks and modular component architectures across four shipped interfaces',
+      'TypeScript-typed props and state structures with Vite HMR development loops',
+      'Interactive dashboards, carts, and documentation graph views'
     ],
     projects: [
       { name: 'Fancy Pants Outfitters', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' },
@@ -90,34 +102,16 @@ export const techItems: TechItem[] = [
     featured: true
   },
   {
-    id: 'angular',
-    name: 'Angular',
-    category: 'frontend',
-    badge: 'Enterprise Framework',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Comprehensive enterprise framework featuring strict TypeScript architecture, component encapsulation, dependency injection, and two-way data binding.',
-    highlights: [
-      'Robust component, service, and routing modular architectures',
-      'Strict TypeScript enforcement, lifecycle management, and RxJS reactive streams',
-      'Two-way data binding and form validation for complex application workflows'
-    ],
-    projects: [],
-    tags: ['Frontend', 'TypeScript', 'Web Development'],
-    featured: true
-  },
-  {
     id: 'vanilla-web',
     name: 'Vanilla HTML5 / CSS3 / JavaScript',
     category: 'frontend',
     badge: 'Web Core Standards',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Native web foundations leveraging semantic HTML5, modern CSS (Flexbox, Grid, container queries, custom properties), and modular ES6+ JavaScript.',
+    tier: 'shipped',
+    description: 'Zero-dependency interfaces where a framework would add weight: Canvas game boards, scheduling visualizers, and probability tools built on semantic HTML and modular ES6+.',
     highlights: [
-      'Zero-dependency DOM manipulation, custom event dispatching, and animation loops',
-      'Semantic structure, accessible landmarks, and WCAG-compliant keyboard navigation',
-      'Modern responsive layouts without relying on heavyweight bundle dependencies'
+      'DOM manipulation, custom events, and animation loops without framework dependencies',
+      'Semantic structure, accessible landmarks, and keyboard navigation',
+      'Responsive layouts with small bundle sizes on static hosting'
     ],
     projects: [
       { name: 'Assembly Board Game (Compiled)', slug: 'assembly-board-game', url: 'https://axyl-casc.github.io/CompiledWebsite/' },
@@ -134,17 +128,17 @@ export const techItems: TechItem[] = [
     name: 'TypeScript',
     category: 'frontend',
     badge: 'Typed Language',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Static type checking layer across frontend and full-stack projects, preventing runtime regressions and enhancing DX with robust interfaces.',
+    tier: 'shipped',
+    description: 'Static typing across frontend and backend code: typed component props, API payloads, and game state, with tsc -b type-checking gating every portfolio build.',
     highlights: [
-      'Strict type safety for state structures, component props, and API payloads',
-      'TSX template typing, generics, and algebraic data representations',
-      'Seamless compilation and bundle tree-shaking with modern Vite setups'
+      'Strict typing for state structures, component props, and API payloads',
+      'TSX components, generics, and discriminated unions for game state',
+      'Type-check gate (tsc -b) in the portfolio build pipeline'
     ],
     projects: [
       { name: 'Fancy Pants Outfitters', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' },
       { name: 'Infinite Mind Games Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
+      { name: 'Go Library', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' }
     ],
     tags: ['TypeScript', 'React', 'Web Development'],
@@ -155,13 +149,12 @@ export const techItems: TechItem[] = [
     name: 'Tailwind CSS & DaisyUI',
     category: 'frontend',
     badge: 'Utility CSS & UI Components',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Utility-first styling workflow combined with DaisyUI semantic components, delivering accessible themes, sleek glassmorphism, and responsive layouts.',
+    tier: 'shipped',
+    description: 'Utility-first styling with themed DaisyUI components: runtime light/dark switching, responsive layouts, and accessible focus states across the portfolio and demos.',
     highlights: [
-      'Configured custom themes with seamless runtime light/dark switching',
-      'High-performance CSS bundle generation using PostCSS purge algorithms',
-      'Micro-animations, responsive containers, and glassmorphism design tokens'
+      'Custom themes with persisted runtime light/dark switching',
+      'Purged CSS bundles via PostCSS for small static deployments',
+      'Responsive containers, micro-animations, and focus-visible styling'
     ],
     projects: [
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' },
@@ -176,17 +169,15 @@ export const techItems: TechItem[] = [
     name: 'Electron',
     category: 'frontend',
     badge: 'Desktop Web App Runtime',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Cross-platform desktop application environment uniting HTML5/CSS/JavaScript frontends with local operating system APIs and native windowing.',
+    tier: 'shipped',
+    description: 'Desktop packaging for Companion Baduk: main/renderer process split, IPC to a Python AI child process, local file access, and offline execution on low-power Windows devices.',
     highlights: [
-      'Main vs. Renderer process architecture with secure IPC communication',
-      'Native filesystem access, local file watchers, and offline execution capabilities',
-      'Custom window controls, keyboard shortcuts, and standalone packaging'
+      'Main vs. renderer process architecture with structured IPC',
+      'Child-process orchestration for the Python AI engine over JSON streams',
+      'Standalone packaging distributed through Steam'
     ],
     projects: [
-      { name: 'Beginner GO AI Game (Companion Baduk)', slug: 'beginner-go-ai-game', url: '/projects/beginner-go-ai-game' },
-      { name: 'Go Library', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' }
+      { name: 'Beginner GO AI Game (Companion Baduk)', slug: 'beginner-go-ai-game', url: '/projects/beginner-go-ai-game' }
     ],
     tags: ['Electron', 'Node.js', 'Game Development', 'Offline-first'],
     featured: false
@@ -196,13 +187,12 @@ export const techItems: TechItem[] = [
     name: 'Quartz 4',
     category: 'frontend',
     badge: 'Digital Garden & Static Site',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Modern Markdown-to-HTML digital garden publishing framework written in TypeScript, featuring interactive graph views and client-side full-text search.',
+    tier: 'shipped',
+    description: 'Markdown-to-site publishing framework used for the Infinite Mind internal wiki: custom TSX components, backlink graphs, and client-side full-text search.',
     highlights: [
-      'Custom TSX component engineering, breadcrumbs, and tag exploration widgets',
-      'Automated bidirectional link resolution and interactive force-directed graph rendering',
-      'Fast build pipelines transforming extensive Markdown repositories into static sites'
+      'Custom TSX component overrides, breadcrumbs, and tag exploration widgets',
+      'Bidirectional link resolution and interactive graph views',
+      'Build pipelines converting Markdown repositories into static sites'
     ],
     projects: [
       { name: 'Infinite Mind Games Wiki Docs', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' }
@@ -215,13 +205,12 @@ export const techItems: TechItem[] = [
     name: 'Data Viz & Board Interfaces (Canvas / WGo.js)',
     category: 'frontend',
     badge: 'Interactive Canvas & Graphics',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Custom interactive graphics for Go/Baduk game boards, schedule visualizers, and data representations using HTML5 Canvas and WGo.js.',
+    tier: 'shipped',
+    description: 'Custom interactive graphics: 9x9 to 19x19 Go boards with coordinate overlays, Gantt-chart scheduler timelines, and Plotly distribution charts.',
     highlights: [
-      'Engineered interactive 19x19, 13x13, and 9x9 Go boards with coordinate overlays and move markers',
-      'Custom Gantt chart scheduler canvas rendering real-time process execution timelines',
-      'Efficient redraw cycles with responsive touch and mouse event listeners'
+      'Interactive Go boards with move markers and coordinate overlays',
+      'Gantt chart canvas rendering for CPU scheduling timelines',
+      'Efficient redraw cycles with touch and mouse event handling'
     ],
     projects: [
       { name: 'GoGuesser', slug: 'goguesser', url: 'https://goguesser.onrender.com/' },
@@ -238,19 +227,17 @@ export const techItems: TechItem[] = [
     name: 'Node.js',
     category: 'backend',
     badge: 'Asynchronous JavaScript Runtime',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Event-driven server-side runtime executing non-blocking JavaScript for APIs, real-time event distribution, and command-line developer tooling.',
+    tier: 'shipped',
+    description: 'Server runtime for GoGuesser (Express + Socket.IO), the Go Library backend, and desktop process orchestration in Companion Baduk.',
     highlights: [
-      'Non-blocking I/O event loop model handling concurrent HTTP client requests',
-      'Modular package management and build automation workflows via npm and Vite',
-      'Real-time WebSocket and HTTP server architectures powering interactive multiplayer web apps'
+      'Non-blocking I/O handling concurrent HTTP and WebSocket clients',
+      'Child-process orchestration and JSON stream IPC in the desktop app',
+      'npm workspace monorepo tooling in Go Library'
     ],
     projects: [
       { name: 'GoGuesser', slug: 'goguesser', url: 'https://goguesser.onrender.com/' },
       { name: 'Companion Baduk', slug: 'beginner-go-ai-game', url: '/projects/beginner-go-ai-game' },
-      { name: 'Go Library', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
-      { name: 'Portfolio Build System', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' }
+      { name: 'Go Library', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' }
     ],
     tags: ['Node.js', 'Express.js', 'Backend', 'Web App'],
     featured: true
@@ -260,13 +247,12 @@ export const techItems: TechItem[] = [
     name: 'Express.js',
     category: 'backend',
     badge: 'RESTful Server Framework',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Minimalist web application framework for Node.js powering REST APIs, route handling, custom middleware, and static asset streaming.',
+    tier: 'shipped',
+    description: 'HTTP layer for GoGuesser and Go Library: routing, session middleware, CORS, body parsing, and static asset serving alongside API controllers.',
     highlights: [
-      'RESTful routing architectures for game state polling, scoring, and user submission verification',
-      'CORS security middleware, request body parsing, and standardized error responses',
-      'Static file hosting paired with dynamic API controllers in unified backend servers'
+      'RESTful routing for game state, scoring, and library endpoints',
+      'express-session authentication and CORS/security middleware',
+      'Static file hosting paired with dynamic API controllers'
     ],
     projects: [
       { name: 'GoGuesser', slug: 'goguesser', url: 'https://goguesser.onrender.com/' },
@@ -279,130 +265,95 @@ export const techItems: TechItem[] = [
     id: 'python',
     name: 'Python',
     category: 'backend',
-    badge: 'Multi-paradigm Systems & Science',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Versatile programming language utilized across algorithmic research, game AI rule engines, scientific data modeling, and web backend scripting.',
+    badge: 'AI Engines & Scientific Computing',
+    tier: 'shipped',
+    description: 'Language of the Companion Baduk AI engine (SGF parsing, liberty counts, Monte Carlo rollouts), the Anscombe research suite (NumPy/SymPy/Matplotlib), and build-time image automation.',
     highlights: [
-      'Engineered comprehensive Go/Baduk game logic engines with SGF parsing, liberties, and rule resolution',
-      'Scientific computing with NumPy, SymPy, and Matplotlib for mathematical data analysis',
-      'Clean object-oriented and functional code with strong standard library utilization'
+      'Go rule engine: liberties, eye shapes, ladders, and SGF tree parsing',
+      'Scientific computing with NumPy, SymPy, and Matplotlib for presented research',
+      'Pillow image-optimization scripts wired into wiki build pipelines'
     ],
     projects: [
       { name: 'Go AI Game Logic (Companion Baduk)', slug: 'beginner-go-ai-game', url: '/projects/beginner-go-ai-game' },
-      { name: 'Go Library SGF Parser', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
-      { name: 'CPU Scheduling Algorithms', slug: 'cpu-scheduler', url: 'https://axyl-casc.github.io/Scheduler-Designer/' }
+      { name: "Anscombe's Quartet Research", slug: 'anscombes-quartet-research', url: 'https://github.com/axyl-casc/Anscombes_Research' },
+      { name: 'Infinite Mind Wiki Image Pipeline', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' }
     ],
-    tags: ['Python', 'Algorithms', 'AI', 'Game Development', 'Data Science'],
+    tags: ['Python', 'Algorithms', 'Applied AI', 'Data Science'],
     featured: true
   },
   {
-    id: 'flask',
-    name: 'Flask',
+    id: 'on-device-llm',
+    name: 'On-Device Language Model',
     category: 'backend',
-    badge: 'WSGI Microframework',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Lightweight and extensible Python microframework ideal for rapid REST microservice creation, custom route blueprints, and data API endpoints.',
+    badge: 'Local AI Runtime',
+    tier: 'shipped',
+    description: 'Companion Baduk ships with a local language model, used with neural network engines to explain Go moves in plain language. The bundled model is refreshed regularly; inference stays offline with no cloud API, and generative AI use is disclosed on the Steam store page.',
     highlights: [
-      'Configured RESTful JSON endpoints interfacing Python analytical algorithms with web clients',
-      'Custom blueprint routing, request argument validation, and serialized response payloads',
-      'Lightweight server footprints easily packaged for containerized deployment'
+      'Local language model packaged with the desktop application',
+      'Move explanations generated with neural network engines, fully offline',
+      'Bundled model refreshed as better small models release',
+      'AI-generated content disclosure published per Steam requirements'
     ],
     projects: [
-      { name: 'Go Library Backend Services', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' }
+      { name: 'Companion Baduk', slug: 'beginner-go-ai-game', url: 'https://axyl-casc.github.io/CompanionBadukWebsite/' }
     ],
-    tags: ['Python', 'Backend', 'Web Development'],
+    tags: ['Applied AI', 'On-device LLM', 'Offline-first'],
     featured: true
   },
   {
-    id: 'django',
-    name: 'Django',
+    id: 'node-test',
+    name: 'Node.js Test Runner (node --test)',
     category: 'backend',
-    badge: 'Python Web Framework',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'High-level Python web framework with an "included batteries" architecture, MTV patterns, ORM data modeling, and built-in administration tooling.',
+    badge: 'Automated Testing',
+    tier: 'shipped',
+    description: 'Automated server tests for GoGuesser using the built-in Node test runner; portfolio builds are gated by tsc -b type-checking before publishing.',
     highlights: [
-      'Model-Template-View (MTV) application architecture and URL dispatcher routing',
-      'Django ORM for object-relational database mapping and schema migrations',
-      'Configuring views, form handling, and built-in admin interface'
+      'node --test suite covering GoGuesser server logic',
+      'Type-check gate (tsc -b) on every portfolio build',
+      'Tests live in the public repository alongside the server code'
     ],
-    projects: [],
-    tags: ['Python', 'Backend', 'Web Development'],
-    featured: false
+    projects: [
+      { name: 'GoGuesser test suite', slug: 'goguesser', url: 'https://github.com/axyl-casc/GoGuesser/tree/main/test' }
+    ],
+    tags: ['Automated Testing', 'Node.js', 'Verification'],
+    featured: true
   },
   {
     id: 'java',
     name: 'Java',
     category: 'backend',
-    badge: 'Object-Oriented Enterprise Language',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Object-oriented programming language emphasizing maintainable design patterns, type safety, JVM concurrency, and robust software engineering.',
+    badge: 'Teaching & Coursework Language',
+    tier: 'coursework',
+    description: 'Teaching and coursework language: designed the Robocode Java course for kids at Infinite Mind Pictures and taught Java fundamentals at Launch Pad Learning; also used for a small hands-on Unicode encoding experiment. Not used in shipped products.',
     highlights: [
-      'Deep mastery of SOLID design principles, inheritance hierarchies, and design patterns',
-      'Complex algorithmic data structures, recursion, graph traversals, and unit testing with JUnit',
-      'Multi-threaded concurrent programming and rigorous exception handling'
+      'Designed interactive Robocode lessons teaching OOP fundamentals',
+      'Taught Java coding sessions to students aged 10-30',
+      'Coursework in data structures, algorithms, and OOP design',
+      'Hand-encoded supplementary Unicode code points as UTF-16 surrogate pairs'
     ],
     projects: [
-      { name: 'Educational Software & Coursework', slug: 'cpu-scheduler' }
+      { name: 'Egyptian Glyphs', slug: 'egyptian-glyphs', url: 'https://github.com/axyl-casc/EgyptianGlyphs' }
     ],
-    tags: ['Java', 'Software Engineering', 'Algorithms', 'OOP'],
-    featured: true
-  },
-  {
-    id: 'php',
-    name: 'PHP',
-    category: 'backend',
-    badge: 'Server-Side Web Scripting',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Server-side scripting language for dynamic web page generation, HTTP request processing, form handling, and MySQL database interaction.',
-    highlights: [
-      'Server-side form validation, session tracking, and user authentication routines',
-      'Prepared statements via PDO for secure, injection-safe relational database interactions',
-      'Dynamic HTML template composition and server-side model-view-controller architectures'
-    ],
-    projects: [],
-    tags: ['PHP', 'Backend', 'SQL', 'Web Development'],
-    featured: true
+    tags: ['Java', 'Software Engineering', 'Algorithms', 'OOP', 'Education'],
+    featured: false
   },
   {
     id: 'c-cpp',
     name: 'C & C++',
     category: 'backend',
     badge: 'Systems & High-Performance Language',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'High-performance low-level programming languages delivering manual memory control, hardware interfacing, game engines, and POSIX OS operations.',
+    tier: 'shipped',
+    description: 'Systems language for the Defender remake on Atari ST (C + 68000 assembly, interrupt-driven rendering) and the custom POSIX Linux shell (fork/exec, pipes, signals).',
     highlights: [
-      'Manual memory allocation, pointer manipulation, and cache-conscious data structures',
-      'Built a complete Defender Arcade game remake featuring particle physics, sprite rendering, and collision detection',
-      'System-level POSIX programming with process forks, execve, pipe redirection, and custom signal traps'
+      'Manual memory management and cycle-budgeted rendering on 8 MHz hardware',
+      'POSIX process management: fork(), execvp(), pipe(), dup2(), signal handlers',
+      'Interrupt service routines for VBL graphics and IKBD input'
     ],
     projects: [
-      { name: 'Defender Arcade Remake', slug: 'defender-remake', url: 'https://github.com/axyl-casc/Defender' },
-      { name: 'Linux Custom Shell', slug: 'linux-shell-development', url: 'https://github.com/axyl-casc/linux-shell?tab=readme-ov-file#linux-shell' }
+      { name: 'Defender Remake on Atari ST', slug: 'defender-remake-atari-st', url: 'https://github.com/axyl-casc/DefenderRemake' },
+      { name: 'Linux Custom Shell', slug: 'linux-shell-development', url: 'https://github.com/axyl-casc/linux-shell' }
     ],
-    tags: ['C/C++', 'Game Development', 'Systems Programming', 'Concurrency'],
-    featured: false
-  },
-  {
-    id: 'csharp-dotnet',
-    name: 'C# / .NET',
-    category: 'backend',
-    badge: 'Application Framework & Language',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Modern strongly-typed language and runtime powering desktop applications, backend business services, and game engine logic.',
-    highlights: [
-      'Object-oriented system modeling with LINQ data queries and asynchronous Task pipelines',
-      'Windows application development with responsive user interfaces and event handling',
-      'Robust static typing, generics, and native Windows OS integration'
-    ],
-    projects: [],
-    tags: ['Software Development', 'OOP'],
+    tags: ['C / C++', 'Game Development', 'Systems Programming', 'Concurrency'],
     featured: false
   },
   {
@@ -410,16 +361,17 @@ export const techItems: TechItem[] = [
     name: 'Haskell',
     category: 'backend',
     badge: 'Purely Functional Language',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Purely functional programming language with strong static typing, immutable data structures, lazy evaluation, and algebraic types.',
+    tier: 'shipped',
+    description: 'Pure functional implementation of the TEMOO cargo routing simulator, written alongside a JavaScript version to compare paradigms on the same constraint problem.',
     highlights: [
-      'Pure mathematical function transformations free of unintended state side-effects',
-      'Pattern matching on recursive algebraic data types and custom monad pipelines',
-      'Rigorous algorithmic correctness and theoretical computer science applications'
+      'Immutable data structures and pattern matching over graph routes',
+      'Backtracking search expressed as pure function transformations',
+      'Side-by-side paradigm comparison with the Node.js implementation'
     ],
-    projects: [],
-    tags: ['Algorithms', 'Software Development'],
+    projects: [
+      { name: 'TEMOO Cargo (Airplane Package Scheduler)', slug: 'airplane-package-scheduler', url: 'https://github.com/axyl-casc/AirplaneGraphProject' }
+    ],
+    tags: ['Haskell', 'Algorithms', 'Optimization', 'Software Development'],
     featured: false
   },
   {
@@ -427,15 +379,15 @@ export const techItems: TechItem[] = [
     name: 'Assembly',
     category: 'backend',
     badge: 'Low-Level Machine Architecture',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Machine-level instruction architectures providing intimate understanding of CPU registers, stack frames, calling conventions, and micro-optimizations.',
+    tier: 'shipped',
+    description: 'Motorola 68000 assembly in the Defender remake (ISRs, bitplane blitting) and the virtual 4-bit CPU model behind Compiled, including two\'s complement flag semantics.',
     highlights: [
-      'Direct register allocation, stack frame manipulation, and conditional branching',
-      'Compiled and simulated game logic running in web-based assembly emulators',
-      'Deep comprehension of memory layouts, cache alignments, and compiler instruction lowering'
+      '68000 interrupt service routines and word-aligned bitplane blits',
+      'Register/flag semantics (Z, N, C, V) modeled in the Compiled CPU engine',
+      'Calling conventions and stack frames exercised in coursework'
     ],
     projects: [
+      { name: 'Defender Remake on Atari ST', slug: 'defender-remake-atari-st', url: 'https://github.com/axyl-casc/DefenderRemake' },
       { name: 'Compiled (iOS & Android Strategy Game)', slug: 'assembly-board-game', url: 'https://axyl-casc.github.io/CompiledWebsite/' }
     ],
     tags: ['Assembly', 'Systems Programming', 'Game Development'],
@@ -446,16 +398,16 @@ export const techItems: TechItem[] = [
     name: 'Bash & Shell Scripting',
     category: 'backend',
     badge: 'Command-line Automation & OS',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Linux shell scripting and pipeline automation for build environments, batch file transformations, process inspection, and dev environments.',
+    tier: 'shipped',
+    description: 'Linux automation for builds and server administration: pipelines with grep/sed/awk, asset generation scripts, and SSH-based maintenance of the Debian home lab.',
     highlights: [
-      'Constructed complex shell pipelines with stdin/stdout streaming, grep, sed, and awk',
-      'Automated repository maintenance, static asset generation, and build scripts',
-      'Engineered a complete Linux shell from scratch handling job control, aliases, and redirects'
+      'Shell pipelines for repository maintenance and asset generation',
+      'Remote administration of a self-hosted Debian server over SSH',
+      'Built a POSIX shell from scratch handling job control and redirects'
     ],
     projects: [
-      { name: 'Linux Shell Development', slug: 'linux-shell-development', url: 'https://github.com/axyl-casc/linux-shell?tab=readme-ov-file#linux-shell' }
+      { name: 'Linux Shell Development', slug: 'linux-shell-development', url: 'https://github.com/axyl-casc/linux-shell' },
+      { name: 'Debian Home Lab', slug: 'debian-home-lab-self-hosted-server' }
     ],
     tags: ['Systems Programming', 'Linux', 'Automation'],
     featured: false
@@ -463,34 +415,16 @@ export const techItems: TechItem[] = [
 
   // ================= DATABASE =================
   {
-    id: 'mysql',
-    name: 'MySQL',
-    category: 'database',
-    badge: 'Relational Database Engine',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'World-renowned relational database management system supporting structured schemas, normalized tables, ACID transactions, and indexes.',
-    highlights: [
-      'Schema design with primary/foreign keys, cascade operations, and strict constraints',
-      'Complex query authoring using multi-table INNER/LEFT JOINs, GROUP BY aggregations, and subqueries',
-      'Index optimization for high-throughput reads and transactional data integrity'
-    ],
-    projects: [],
-    tags: ['MySQL', 'SQL', 'Database', 'Backend & Databases'],
-    featured: true
-  },
-  {
     id: 'sqlite',
     name: 'SQLite',
     category: 'database',
     badge: 'Embedded Serverless SQL',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Self-contained, serverless, zero-configuration SQL database engine embedded directly into applications for instant local data persistence.',
+    tier: 'shipped',
+    description: 'Embedded persistence in shipped desktop apps: player stats and unlockables in Companion Baduk, and the document index in Go Library (better-sqlite3).',
     highlights: [
-      'Zero-latency embedded SQL operations without external database server daemon setup',
-      'File-based atomic transaction logging ensuring resilience against crashes and corruption',
-      'Ideal local store for desktop tools, game save profiles, and offline analytical datasets'
+      'Embedded SQL without a separate database daemon',
+      'Schema design for game saves, puzzles, and library indexes',
+      'Local-first persistence keeping apps fully offline'
     ],
     projects: [
       { name: 'Go Library Local Archive', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
@@ -500,71 +434,35 @@ export const techItems: TechItem[] = [
     featured: true
   },
   {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'database',
+    badge: 'Relational Database Engine',
+    tier: 'coursework',
+    description: 'Database coursework and tutoring: normalized schema design, multi-table joins, aggregation, and stored procedures; taught SQL fundamentals to students at Launch Pad Learning.',
+    highlights: [
+      'Schema design with primary/foreign keys and constraints',
+      'JOINs, GROUP BY aggregations, and subqueries in coursework',
+      'Taught SQL querying and debugging to beginner students'
+    ],
+    projects: [],
+    tags: ['MySQL', 'SQL', 'Database', 'Education'],
+    featured: false
+  },
+  {
     id: 'supabase',
-    name: 'Supabase',
+    name: 'Supabase (PostgreSQL)',
     category: 'database',
     badge: 'Cloud Postgres BaaS',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Modern open-source Backend-as-a-Service delivering managed PostgreSQL, real-time database subscriptions, Row-Level Security, and Auth.',
+    tier: 'familiar',
+    description: 'Managed PostgreSQL backend-as-a-service explored outside shipped projects: schema setup, Row-Level Security policies, and auto-generated REST APIs. Postgres fundamentals from database coursework.',
     highlights: [
-      'PostgreSQL relational schema configuration with typed auto-generated client bindings',
-      'Row-Level Security (RLS) policies enforcing fine-grained user data access rules',
-      'Real-time database triggers and instant RESTful / GraphQL API generation'
+      'PostgreSQL schema configuration with typed client bindings',
+      'Row-Level Security (RLS) policy exploration',
+      'Realtime subscriptions and auto-generated REST endpoints'
     ],
     projects: [],
-    tags: ['Database', 'Postgres', 'Backend & Databases', 'Cloud'],
-    featured: true
-  },
-  {
-    id: 'mariadb',
-    name: 'MariaDB',
-    category: 'database',
-    badge: 'High-Performance Open SQL',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Community-developed, high-performance open-source fork of MySQL delivering advanced storage engines, window functions, and enhanced query execution.',
-    highlights: [
-      'Advanced SQL queries featuring window functions, CTEs (Common Table Expressions), and stored procedures',
-      'High-concurrency read/write transaction isolation and schema optimization',
-      'Seamless drop-in compatibility with MySQL tooling and administrative workflows'
-    ],
-    projects: [],
-    tags: ['SQL', 'Database', 'Backend & Databases'],
-    featured: false
-  },
-  {
-    id: 'oracle-sql',
-    name: 'Oracle SQL',
-    category: 'database',
-    badge: 'Enterprise Relational Database',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Enterprise relational database platform emphasizing rigorous relational integrity, PL/SQL stored procedures, and complex data modeling.',
-    highlights: [
-      'Rigorous schema modeling, entity-relationship diagrams (ERDs), and normalization to 3NF',
-      'Analytical SQL queries, hierarchical queries (CONNECT BY), and aggregate reporting',
-      'Transaction control management, table locking strategies, and data auditing'
-    ],
-    projects: [],
-    tags: ['SQL', 'Database', 'Software Development'],
-    featured: false
-  },
-  {
-    id: 'ms-access',
-    name: 'Microsoft Access',
-    category: 'database',
-    badge: 'Desktop Relational System',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Integrated relational database management system combining the Jet Database Engine with visual table design, relationships, and queries.',
-    highlights: [
-      'Relational database design, table relationships with referential integrity enforcement',
-      'Visual query builder and SQL query construction for localized organizational reporting',
-      'Rapid prototype database modeling and business application workflows'
-    ],
-    projects: [],
-    tags: ['SQL', 'Backend & Databases'],
+    tags: ['PostgreSQL', 'SQL', 'Database', 'Cloud'],
     featured: false
   },
   {
@@ -572,13 +470,12 @@ export const techItems: TechItem[] = [
     name: 'Browser LocalStorage & Offline Cache',
     category: 'database',
     badge: 'Client Persistence',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Client-side web storage mechanisms (localStorage, sessionStorage) enabling instant state recall without mandatory server roundtrips.',
+    tier: 'shipped',
+    description: 'Client-side persistence for theme preferences, shopping cart state, and habit streaks, keeping demos functional without a backend.',
     highlights: [
-      'Theme preferences persistence across visits on portfolio and demo apps',
-      'Shopping cart persistence in Fancy Pants Outfitters without server requirements',
-      'Streak counter, 7-day schedule, and completion state storage in Daily Training Game'
+      'Theme preference persistence across portfolio visits',
+      'Cart state persistence in Fancy Pants Outfitters',
+      'Streak counters and schedule state in Daily Training Game'
     ],
     projects: [
       { name: 'Daily Training Game (Streaks & Tasks)', slug: 'daily-training-game', url: 'https://axyl-casc.github.io/TrainingGame/' },
@@ -591,34 +488,16 @@ export const techItems: TechItem[] = [
 
   // ================= SERVER & DEVOPS =================
   {
-    id: 'apache',
-    name: 'Apache HTTP Server',
-    category: 'server',
-    badge: 'Web Server',
-    rating: 3,
-    proficiencyLabel: 'Working Knowledge',
-    description: 'Practical experience setting up and configuring Apache to host and serve basic websites and web applications.',
-    highlights: [
-      'Basic web server installation, configuration, and service management',
-      'Configuring document roots and serving static and dynamic web pages',
-      'Basic directory permissions and site configuration files'
-    ],
-    projects: [],
-    tags: ['Server', 'Web Development'],
-    featured: false
-  },
-  {
     id: 'render',
     name: 'Render (onrender.com)',
     category: 'server',
     badge: 'Cloud Hosting Platform',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Fully managed cloud application platform for deploying full-stack web applications, real-time Node.js servers, and continuous web services.',
+    tier: 'shipped',
+    description: 'Cloud host for the GoGuesser production service: Git push-to-deploy, environment variable management, and automatic HTTPS on a free-tier instance.',
     highlights: [
-      'Deploys GoGuesser live web application with high-frequency community polling',
-      'Automated Git push-to-deploy workflows with environment variable management',
-      'SSL/TLS certificate automation and zero-downtime deployment pipelines'
+      'Hosts the live GoGuesser realtime service',
+      'Git push-to-deploy with environment variable configuration',
+      'Automatic TLS on the public onrender.com endpoint'
     ],
     projects: [
       { name: 'GoGuesser (Production Web Service)', slug: 'goguesser', url: 'https://goguesser.onrender.com/' }
@@ -628,16 +507,15 @@ export const techItems: TechItem[] = [
   },
   {
     id: 'github-pages',
-    name: 'GitHub Pages & Actions CI/CD',
+    name: 'GitHub Pages (Static Hosting)',
     category: 'server',
-    badge: 'Static Edge Hosting & CI/CD',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Global static site edge distribution powered by automated GitHub Actions CI/CD build matrices, cache optimizations, and CDN deployment.',
+    badge: 'Static Hosting & Publishing',
+    tier: 'shipped',
+    description: 'Static hosting for the portfolio, game sites, and the Infinite Mind wiki, published from Git repositories with automatic HTTPS on github.io domains.',
     highlights: [
-      'Continuous deployment of portfolio, games, and documentation directly from Git repositories',
-      'GitHub Actions workflows executing automated build scripts, linters, and asset publishing',
-      'Custom domain configuration with automatic HTTPS provisioning and DNS routing'
+      'Repository-driven publishing of static builds',
+      'Continuous deployment of the Infinite Mind wiki from its repository',
+      'Automatic HTTPS across seven published project sites'
     ],
     projects: [
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' },
@@ -648,40 +526,57 @@ export const techItems: TechItem[] = [
       { name: 'Daily Training Game', slug: 'daily-training-game', url: 'https://axyl-casc.github.io/TrainingGame/' },
       { name: 'Dice Simulator', slug: 'dice-simulator', url: 'https://axyl-casc.github.io/Dice-Simulator/' }
     ],
-    tags: ['Web Development', 'CI/CD', 'GitHub'],
+    tags: ['Web Development', 'GitHub', 'Hosting'],
     featured: false
   },
   {
-    id: 'itch-io',
-    name: 'Itch.io (Desktop Distribution)',
+    id: 'steam',
+    name: 'Steam (Desktop Distribution)',
     category: 'server',
-    badge: 'Desktop Game Distribution',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Independent distribution portal utilized for releasing and distributing standalone desktop Electron application packages.',
+    badge: 'Commercial Desktop Release',
+    tier: 'shipped',
+    description: 'Published Companion Baduk as a paid Early Access title: store page, pricing, AI-content disclosure, and a community feedback roadmap driving development priorities.',
     highlights: [
-      'Packaging and releasing Companion Baduk (Beginner GO AI Game) as a standalone desktop Electron app',
-      'Desktop installer distribution, release versioning, and build asset hosting',
-      'Game page custom styling, release changelogs, and player community engagement'
+      'Store listing, pricing, and Early Access roadmap published Oct 2026',
+      'AI-generated content disclosure per Steam requirements',
+      'Community feedback forum shaping the development roadmap'
     ],
     projects: [
-      { name: 'Beginner GO AI Game (Companion Baduk)', slug: 'beginner-go-ai-game', url: '/projects/beginner-go-ai-game' }
+      { name: 'Companion Baduk', slug: 'beginner-go-ai-game', url: 'https://axyl-casc.github.io/CompanionBadukWebsite/' }
     ],
-    tags: ['Game Development', 'Distribution', 'Electron'],
-    featured: false
+    tags: ['Distribution', 'Commercial Product', 'Game Development'],
+    featured: true
+  },
+  {
+    id: 'google-play',
+    name: 'App Store & Google Play (Mobile Distribution)',
+    category: 'server',
+    badge: 'Commercial Mobile Release',
+    tier: 'shipped',
+    description: 'Published Compiled as a paid, ad-free iOS and Android title on the App Store and Google Play with a no-data-collection declaration, eight-language localization, and update notes driven by player feedback.',
+    highlights: [
+      'Paid release on both stores with no ads and no data collection declared',
+      'Localization in English, Korean, Simplified Chinese, Traditional Chinese, French, Spanish, Russian, and Japanese',
+      'Peaked at #5 on Canada\'s Education Top Paid chart and #78 on Canada\'s All Apps Top Paid chart',
+      'Balance updates and tester credits published in release notes'
+    ],
+    projects: [
+      { name: 'Compiled', slug: 'assembly-board-game', url: 'https://axyl-casc.github.io/CompiledWebsite/' }
+    ],
+    tags: ['Distribution', 'Commercial Product', 'Mobile App'],
+    featured: true
   },
   {
     id: 'vite',
     name: 'Vite Dev Server & Toolchain',
     category: 'server',
     badge: 'Modern Frontend Toolchain',
-    rating: 5,
-    proficiencyLabel: 'Confident',
-    description: 'Lightning-fast native ES module dev server, Hot Module Replacement (HMR), and Rollup-based production bundling.',
+    tier: 'shipped',
+    description: 'Build toolchain for the portfolio, Fancy Pants, and Go Library client: ES-module dev server with HMR and Rollup production bundling.',
     highlights: [
-      'Sub-millisecond dev server startup and instantaneous module replacement',
-      'PostCSS and Tailwind processing pipelines with automated asset optimization',
-      'Strict TypeScript type-checking (`tsc -b`) and multi-page path bundling'
+      'Fast dev server startup and hot module replacement',
+      'PostCSS and Tailwind processing in the build pipeline',
+      'Strict TypeScript type-checking (tsc -b) before bundling'
     ],
     projects: [
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' },
@@ -696,18 +591,36 @@ export const techItems: TechItem[] = [
     name: 'Linux / POSIX Environments',
     category: 'server',
     badge: 'OS & Execution Environment',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Linux operating system kernel APIs, multi-process management, IPC message passing, signals, and server runtime environments.',
+    tier: 'shipped',
+    description: 'POSIX systems programming in the custom shell (process hierarchies, pipes, signals) and day-to-day administration of the Debian home lab.',
     highlights: [
-      'Custom process hierarchy orchestration via fork(), execvp(), and waitpid()',
-      'Inter-process communication (IPC) via anonymous pipes and dup2 file descriptor redirection',
-      'POSIX signal handling protecting server and shell reliability from unexpected aborts'
+      'Process orchestration via fork(), execvp(), and waitpid()',
+      'IPC via anonymous pipes and dup2 file descriptor redirection',
+      'Signal handling protecting shell and server reliability'
     ],
     projects: [
-      { name: 'Linux Shell Development', slug: 'linux-shell-development', url: 'https://github.com/axyl-casc/linux-shell?tab=readme-ov-file#linux-shell' }
+      { name: 'Linux Shell Development', slug: 'linux-shell-development', url: 'https://github.com/axyl-casc/linux-shell' },
+      { name: 'Debian Home Lab', slug: 'debian-home-lab-self-hosted-server' }
     ],
-    tags: ['Systems Programming', 'Concurrency', 'C/C++'],
+    tags: ['Systems Programming', 'Concurrency', 'C / C++'],
+    featured: false
+  },
+  {
+    id: 'debian-home-lab',
+    name: 'Debian Server Administration',
+    category: 'server',
+    badge: 'Self-Hosted Infrastructure',
+    tier: 'shipped',
+    description: 'Maintain a physical Debian server hosting web services, multiplayer game servers, and deployed personal projects, administered remotely over SSH.',
+    highlights: [
+      'Service configuration, deployment, and troubleshooting on bare metal',
+      'Remote administration over SSH with CLI-only workflows',
+      'Networking and persistent service maintenance for game and web servers'
+    ],
+    projects: [
+      { name: 'Debian Home Lab & Self-Hosted Server', slug: 'debian-home-lab-self-hosted-server' }
+    ],
+    tags: ['Linux', 'System Administration', 'Self-Hosting', 'Networking'],
     featured: false
   },
   {
@@ -715,20 +628,34 @@ export const techItems: TechItem[] = [
     name: 'REST & WebSocket Protocol APIs',
     category: 'server',
     badge: 'Network Protocols & Realtime',
-    rating: 4,
-    proficiencyLabel: 'Advanced',
-    description: 'Client-server communication architectures implementing RESTful JSON APIs and high-frequency real-time event distribution.',
+    tier: 'shipped',
+    description: 'Client-server communication in GoGuesser (Socket.IO broadcasts at 100 ms) and Go Library (REST endpoints), with structured JSON payloads and CORS handling.',
     highlights: [
-      'Engineered 100ms community voting synchronization broadcast in GoGuesser',
-      'Structured JSON payload schemas, HTTP status codes, and CORS handling',
-      'Decoupled frontend/backend architectures facilitating independent scaling'
+      '100 ms community vote synchronization broadcasts in GoGuesser',
+      'Structured JSON payload schemas and HTTP status handling',
+      'Decoupled frontend/backend architectures in Go Library'
     ],
     projects: [
       { name: 'GoGuesser (Real-time Broadcasts)', slug: 'goguesser', url: 'https://goguesser.onrender.com/' },
-      { name: 'Go Library (REST Endpoints)', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
-      { name: 'Companion Baduk', slug: 'beginner-go-ai-game', url: '/projects/beginner-go-ai-game' }
+      { name: 'Go Library (REST Endpoints)', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' }
     ],
     tags: ['Node.js', 'Express.js', 'Web App'],
+    featured: false
+  },
+  {
+    id: 'apache',
+    name: 'Apache HTTP Server',
+    category: 'server',
+    badge: 'Web Server',
+    tier: 'familiar',
+    description: 'Basic Apache installation and configuration for serving static and dynamic sites in lab environments; not used in shipped products.',
+    highlights: [
+      'Web server installation, configuration, and service management',
+      'Document roots and site configuration files',
+      'Directory permissions for served content'
+    ],
+    projects: [],
+    tags: ['Server', 'Web Development'],
     featured: false
   }
 ];
@@ -737,6 +664,8 @@ export interface ProjectStackProfile {
   projectName: string;
   projectSlug?: string;
   liveUrl?: string;
+  liveLabel?: string;
+  storeUrl?: string;
   repoUrl?: string;
   role: string;
   summary: string;
@@ -748,77 +677,79 @@ export interface ProjectStackProfile {
 
 export const PROJECT_STACK_PROFILES: ProjectStackProfile[] = [
   {
-    projectName: 'GoGuesser (Full-Stack Go/Baduk Learning App)',
+    projectName: 'GoGuesser (Real-Time Multi-User Web Service)',
     projectSlug: 'goguesser',
     liveUrl: 'https://goguesser.onrender.com/',
+    repoUrl: 'https://github.com/axyl-casc/GoGuesser',
     role: 'Full-Stack Developer & Real-time Architect',
-    summary: 'An interactive web application helping Go players test their board analysis skills against pro-level positions with real-time community scoring and synchronization.',
-    frontend: ['React', 'TypeScript', 'Tailwind CSS & DaisyUI', 'Data Viz & Board Interfaces (Canvas / WGo.js)'],
-    backend: ['Node.js', 'Express.js'],
+    summary: 'Deployed realtime service where players predict professional Go moves: session auth, sanitized rate-limited chat, 100 ms vote broadcasts, and an automated Node test suite.',
+    frontend: ['Vanilla HTML5 / CSS3 / JavaScript', 'Tailwind CSS & DaisyUI', 'Data Viz & Board Interfaces (Canvas / WGo.js)'],
+    backend: ['Node.js', 'Express.js', 'Node.js Test Runner (node --test)'],
     database: ['Browser LocalStorage & Offline Cache'],
-    server: ['Render (onrender.com)', 'REST & WebSocket Protocol APIs', 'Vite Dev Server & Toolchain']
+    server: ['Render (onrender.com)', 'REST & WebSocket Protocol APIs']
   },
   {
-    projectName: 'Go Library (Smart Go/Baduk Library & SGF Parser)',
+    projectName: 'Go Library (Offline-First Library & SGF Parser)',
     projectSlug: 'go-library',
     repoUrl: 'https://github.com/axyl-casc/GoLibrary',
     role: 'Full-Stack & Systems Developer',
-    summary: 'A desktop and web-compatible SGF library manager for sorting, reviewing, and analyzing game records with local SQLite caching.',
-    frontend: ['React', 'TypeScript', 'Electron', 'Data Viz & Board Interfaces (Canvas / WGo.js)'],
-    backend: ['Python', 'Flask', 'Node.js', 'Express.js'],
+    summary: 'Desktop and web-compatible SGF library manager with filesystem indexing, background thumbnail rendering, and local SQLite persistence.',
+    frontend: ['React', 'TypeScript'],
+    backend: ['Node.js', 'Express.js'],
     database: ['SQLite'],
     server: ['Vite Dev Server & Toolchain', 'REST & WebSocket Protocol APIs']
   },
   {
-    projectName: 'Companion Baduk (Beginner GO AI Game)',
+    projectName: 'Companion Baduk (Commercial Go Learning App)',
     projectSlug: 'beginner-go-ai-game',
     liveUrl: 'https://axyl-casc.github.io/CompanionBadukWebsite/',
+    liveLabel: 'Project Website',
     role: 'AI Logic Developer & UI Integrator',
-    summary: 'Educational Go game tailored for newcomers, featuring transparent heuristic AI opponents, step-by-step rule explanations, packaged as a standalone desktop Electron app.',
+    summary: 'Paid Early Access Steam title with an explainable heuristic/Monte Carlo Go engine and a bundled language model for move explanations.',
     frontend: ['Data Viz & Board Interfaces (Canvas / WGo.js)', 'Vanilla HTML5 / CSS3 / JavaScript', 'Electron'],
-    backend: ['Node.js', 'Python', 'C & C++'],
+    backend: ['Node.js', 'Python', 'On-Device Language Model'],
     database: ['SQLite', 'Browser LocalStorage & Offline Cache'],
-    server: ['Desktop Application Packaging', 'REST & WebSocket Protocol APIs']
+    server: ['Steam (Desktop Distribution)']
   },
   {
     projectName: 'Fancy Pants Outfitters (E-Commerce Web Demo)',
     projectSlug: 'fancy-pants-outfitters-react-demo',
     liveUrl: 'https://acare3.github.io/4513_2_website/',
     role: 'Frontend Architect',
-    summary: 'A sleek e-commerce shopping experience with dynamic product filtering, cart drawer, checkout validation, and responsive mobile design.',
+    summary: 'React storefront demo with cart management, simulated role-based auth, and Plotly sales analytics, published as a static site.',
     frontend: ['React', 'TypeScript', 'Tailwind CSS & DaisyUI'],
-    backend: ['Node.js'],
+    backend: [],
     database: ['Browser LocalStorage & Offline Cache'],
-    server: ['GitHub Pages & Actions CI/CD', 'Vite Dev Server & Toolchain']
+    server: ['GitHub Pages (Static Hosting)', 'Vite Dev Server & Toolchain']
   },
   {
-    projectName: 'Defender Arcade Remake (Arcade Game in C++)',
-    projectSlug: 'defender-remake',
-    repoUrl: 'https://github.com/axyl-casc/Defender',
+    projectName: 'Defender Remake on Atari ST (C + 68000 Assembly)',
+    projectSlug: 'defender-remake-atari-st',
+    repoUrl: 'https://github.com/axyl-casc/DefenderRemake',
     role: 'Engine & Gameplay Programmer',
-    summary: 'An authentic arcade remake built in C++ featuring side-scrolling terrain radar, particle explosions, lander AI kidnapping logic, and low-level memory management.',
+    summary: 'Bare-metal arcade remake with 70 Hz VBL-synchronized double buffering, direct YM2149 sound synthesis, and custom IKBD interrupt handling.',
     frontend: [],
-    backend: ['C & C++'],
+    backend: ['C & C++', 'Assembly'],
     database: [],
-    server: ['Linux / POSIX Environments']
+    server: []
   },
   {
-    projectName: 'Infinite Mind Games Wiki (Quartz 4 Docs)',
+    projectName: 'Infinite Mind Games Wiki (Company-Internal Platform)',
     projectSlug: 'infinite-mind-games-wiki-docs',
     liveUrl: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/',
     role: 'Documentation Architect & Tooling Developer',
-    summary: 'Comprehensive internal knowledge base and game design repository featuring graph-based node navigation, fast search, and TSX component overrides.',
+    summary: 'Internal knowledge base for a game studio: graph-based navigation, full-text search, TSX component overrides, and an automated Python image pipeline.',
     frontend: ['Quartz 4', 'React', 'TypeScript'],
-    backend: [],
+    backend: ['Python'],
     database: [],
-    server: ['GitHub Pages & Actions CI/CD']
+    server: ['GitHub Pages (Static Hosting)']
   },
   {
     projectName: 'Linux Shell & Systems Interpreter',
     projectSlug: 'linux-shell-development',
-    repoUrl: 'https://github.com/axyl-casc/linux-shell?tab=readme-ov-file#linux-shell',
+    repoUrl: 'https://github.com/axyl-casc/linux-shell',
     role: 'Systems Programmer',
-    summary: 'A fully functional POSIX shell written in C supporting piped commands, file redirection, background job execution, and custom signal management.',
+    summary: 'POSIX shell in C supporting piped commands, file redirection, background job execution, and custom signal management.',
     frontend: [],
     backend: ['C & C++', 'Bash & Shell Scripting'],
     database: [],
@@ -829,21 +760,33 @@ export const PROJECT_STACK_PROFILES: ProjectStackProfile[] = [
     projectSlug: 'cpu-scheduler',
     liveUrl: 'https://axyl-casc.github.io/Scheduler-Designer/',
     role: 'Algorithm & Frontend Developer',
-    summary: 'Interactive operating system simulation tool visualizing FCFS, SJF, Priority, and Round-Robin CPU scheduling policies with dynamic Gantt charts.',
+    summary: 'Interactive operating system simulation tool visualizing FCFS, SJF, SRTF, Priority, and Round-Robin scheduling with dynamic Gantt charts.',
     frontend: ['Vanilla HTML5 / CSS3 / JavaScript', 'Data Viz & Board Interfaces (Canvas / WGo.js)'],
-    backend: ['Python', 'Java'],
+    backend: [],
     database: [],
-    server: ['GitHub Pages & Actions CI/CD']
+    server: ['GitHub Pages (Static Hosting)']
   },
   {
-    projectName: 'Compiled (iOS & Android Strategy Game)',
+    projectName: 'TEMOO Cargo (Airplane Package Scheduler)',
+    projectSlug: 'airplane-package-scheduler',
+    repoUrl: 'https://github.com/axyl-casc/AirplaneGraphProject',
+    role: 'Algorithm Developer (JavaScript + Haskell)',
+    summary: 'Dual-paradigm cargo routing simulator comparing imperative JavaScript and pure Haskell implementations of graph search and constraint optimization.',
+    frontend: [],
+    backend: ['Haskell', 'Node.js'],
+    database: [],
+    server: []
+  },
+  {
+    projectName: 'Compiled (Commercial Mobile Strategy Game)',
     projectSlug: 'assembly-board-game',
     liveUrl: 'https://axyl-casc.github.io/CompiledWebsite/',
-    role: 'Android & Game Logic Developer',
-    summary: 'A tactical board game for iOS and Android where players manipulate 4-bit CPU registers in a shared cyclic memory loop and pursue hidden victory conditions.',
+    liveLabel: 'Project Website',
+    role: 'Mobile & Game Logic Developer',
+    summary: 'Paid App Store and Google Play title (~40 MAU, 8 languages) where players manipulate a shared 4-bit CPU; React Native + TypeScript, fully offline.',
     frontend: ['React Native / TypeScript'],
     backend: ['Virtual 4-Bit CPU Engine'],
     database: ['AsyncStorage (Local Persistence)'],
-    server: ['Google Play & GitHub Pages']
+    server: ['App Store & Google Play (Mobile Distribution)', 'GitHub Pages (Static Hosting)']
   }
 ];

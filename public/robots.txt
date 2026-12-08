@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# The custom 404 page is not a content page. GitHub Pages also serves it at
+# /404, so keep both variants out of the index.
+Disallow: /404
+Disallow: /404.html
+
+Sitemap: https://axyl-casc.github.io/sitemap.xml

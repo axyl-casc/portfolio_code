@@ -22,15 +22,25 @@ export function CardGrid({
     <div className={containerClass}>
       {items.map((item) => (
         <div
-          key={item.href}
+          key={`${item.href}-${item.title}`}
           className={`card content-card content-card--interactive group flex flex-col justify-between ${cardClassName}`.trim()}
           style={cardStyle}
         >
           <div className="card-body p-6 flex flex-col justify-between h-full relative">
-            <a href={item.href} className="card-link-overlay" aria-label={`Open ${item.title}`} />
+            <a
+              href={item.href}
+              className="card-link-overlay"
+              aria-hidden="true"
+              tabIndex={-1}
+            />
             <div>
               <h3 className="card-title text-xl font-bold tracking-tight text-base-content group-hover:text-primary transition-colors">
-                {item.title}
+                <a
+                  href={item.href}
+                  className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                >
+                  {item.title}
+                </a>
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-base-content/85">
                 {item.description}

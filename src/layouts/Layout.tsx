@@ -1,11 +1,16 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
+import type { SeoData } from '../seo';
+import type { BreadcrumbItem } from '../types';
 import resumeUrl from '../assets/Axyl - Resume.pdf?url';
 
 type LayoutProps = {
+  path: string;
   title: string;
   subtitle: string;
+  seo: SeoData;
+  breadcrumbs: BreadcrumbItem[];
   children: ReactNode;
   theme: 'light' | 'dark';
   onThemeChange: (theme: 'light' | 'dark') => void;
@@ -25,7 +30,7 @@ const homeLinks = [
 const defaultLinks = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/#projects' },
-  { label: 'Tech Stacks', href: '/tech-stack' },
+  { label: 'Tech Stack', href: '/tech-stack' },
   { label: 'Résumé', href: resumeUrl },
   { label: 'GitHub', href: 'https://github.com/axyl-casc' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/axyl-carefoot-schulz-7b3024200/' }
@@ -33,10 +38,23 @@ const defaultLinks = [
 
 const DATA_REVEAL_SELECTOR = '[data-reveal]';
 
-export function Layout({ title, subtitle, children, theme, onThemeChange }: LayoutProps) {
-  const links = window.location.pathname === '/' ? homeLinks : defaultLinks;
+export function Layout({
+  path,
+  title,
+  subtitle,
+  seo,
+  breadcrumbs,
+  children,
+  theme,
+  onThemeChange
+}: LayoutProps) {
+  const links = path === '/' ? homeLinks : defaultLinks;
   const [showScrollTop, setShowScrollTop] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = seo.title;
+  }, [seo.title]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -56,6 +74,8 @@ export function Layout({ title, subtitle, children, theme, onThemeChange }: Layo
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isPrerendered =
+      typeof document !== 'undefined' && document.documentElement.dataset.prerendered === 'true';
 
     const revealAll = () => {
       root.querySelectorAll(DATA_REVEAL_SELECTOR).forEach((el) => {
@@ -63,7 +83,7 @@ export function Layout({ title, subtitle, children, theme, onThemeChange }: Layo
       });
     };
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    if (prefersReducedMotion || isPrerendered || !('IntersectionObserver' in window)) {
       revealAll();
       return;
     }
@@ -130,7 +150,9 @@ export function Layout({ title, subtitle, children, theme, onThemeChange }: Layo
         <div className="background-wave background-wave--back" />
       </div>
       <div className="relative z-10 flex min-h-screen flex-col">
-        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <button
           type="button"
           className={`scroll-top-button ${showScrollTop ? 'scroll-top-button--visible' : 'scroll-top-button--hidden'}`}
@@ -141,7 +163,15 @@ export function Layout({ title, subtitle, children, theme, onThemeChange }: Layo
         >
           ↑
         </button>
-        <Header title={title} subtitle={subtitle} links={links} theme={theme} onThemeChange={onThemeChange} />
+        <Header
+          title={title}
+          subtitle={subtitle}
+          links={links}
+          breadcrumbs={breadcrumbs}
+          isHomePage={path === '/'}
+          theme={theme}
+          onThemeChange={onThemeChange}
+        />
         {children}
         <Footer />
       </div>

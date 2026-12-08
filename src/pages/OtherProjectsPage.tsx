@@ -17,7 +17,9 @@ export function OtherProjectsPage() {
       <div className="content-card p-6 md:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-primary">Other Projects</h2>
+            <h1 className="text-3xl font-extrabold tracking-tight text-primary">
+              Software Projects &amp; Case Studies
+            </h1>
             <p className="mt-2 text-base text-base-content/85 max-w-2xl leading-relaxed">
               Explore additional software tools, systems programming projects, custom hardware builds, and self-hosted infrastructure.
             </p>
@@ -32,6 +34,7 @@ export function OtherProjectsPage() {
           </div>
         </div>
       </div>
+      <h2 className="sr-only">All software projects</h2>
       <CardGrid items={items} grid />
     </main>
   );

@@ -334,4 +334,27 @@
   }
 }
 
+/* Hero contact CTAs: daisyUI's button color rules override Tailwind text
+   utilities here, and its outline hover flips text to the theme background
+   color (dark-on-dark in dark mode, invisible light-on-light in light mode).
+   Pin theme-aware colors with higher specificity so every state stays readable. */
+.hero-cta.btn-outline,
+.hero-cta.btn-ghost {
+  color: var(--fallback-bc, oklch(var(--bc)));
+  border-color: var(--fallback-bc, oklch(var(--bc) / 0.25));
+}
+.hero-cta.btn-outline:hover,
+.hero-cta.btn-ghost:hover {
+  color: var(--fallback-bc, oklch(var(--bc)));
+  border-color: var(--fallback-bc, oklch(var(--bc) / 0.5));
+}
+.hero-cta.btn-ghost.text-primary,
+.hero-cta.btn-ghost.text-primary:hover {
+  color: var(--fallback-p, oklch(var(--p)));
+  border-color: var(--fallback-p, oklch(var(--p) / 0.3));
+}
+.hero-cta.btn-ghost.text-primary:hover {
+  border-color: var(--fallback-p, oklch(var(--p) / 0.6));
+}
+
 

@@ -1,17 +1,20 @@
 // Project image and asset imports
-import badukIntro from './assets/images/projects/companion_baduk/intro.png';
-import badukGameplay1 from './assets/images/projects/companion_baduk/gameplay1.png';
-import badukGameplay2 from './assets/images/projects/companion_baduk/gameplay2.png';
-import badukProfile from './assets/images/projects/companion_baduk/profile.png';
-import badukShop from './assets/images/projects/companion_baduk/shop.png';
-import badukTutorial from './assets/images/projects/companion_baduk/tutorial.png';
-import badukBeltLevelup from './assets/images/projects/companion_baduk/belt_levelup.png';
-import badukAiGraph1 from './assets/images/projects/companion_baduk/ai_graph (1).png';
-import badukAiGraph2 from './assets/images/projects/companion_baduk/ai_graph (2).png';
-import badukAiGraph3 from './assets/images/projects/companion_baduk/ai_graph (3).png';
+import badukIntro from './assets/images/projects/companion_baduk/intro_screenshot.png';
+import badukMatchSetup from './assets/images/projects/companion_baduk/match_setup.png';
+import badukPlay from './assets/images/projects/companion_baduk/play_screenshot.png';
+import badukMidgame from './assets/images/projects/companion_baduk/midgame_play_screenshot.png';
+import badukAnalysis from './assets/images/projects/companion_baduk/analysis_screenshot.png';
+import badukPuzzles from './assets/images/projects/companion_baduk/puzzles_screenshot.png';
+import badukPuzzle2 from './assets/images/projects/companion_baduk/puzzle_2_screenshot.png';
+import badukProfile from './assets/images/projects/companion_baduk/profile_screenshot.png';
+import badukShop from './assets/images/projects/companion_baduk/shop_screenshot.png';
 
 import defenderGameplay from './assets/images/projects/defender/gameplay.png';
 import defenderMenu from './assets/images/projects/defender/menu.png';
+
+import variniGameplay from './assets/images/projects/varini/gameplay.png';
+
+import egyptianGlyphsTerminal from './assets/images/projects/egyptian_glyphs/terminal.png';
 
 import amdPresentationPdf from './assets/images/projects/anscombes_quartet/AMD Math Presentation.pdf?url';
 
@@ -21,30 +24,25 @@ import compiledPlayTab2 from './assets/images/projects/compiled/play_tab_2.jpeg'
 import compiledTutorial from './assets/images/projects/compiled/tutorial_section.jpeg';
 import compiledDictionary from './assets/images/projects/compiled/dictionary.jpeg';
 import compiledPassNPlay from './assets/images/projects/compiled/passnplay.jpeg';
+import compiledStoreRankEducation from './assets/images/projects/compiled/appstore_rank_education.jpeg';
+import compiledStoreRankAllApps from './assets/images/projects/compiled/appstore_rank_all_apps.jpeg';
 import compiledLogo from './assets/images/projects/compiled/logo_with_text.png';
 
+import wikiPreview from './assets/images/projects/infinite_mind_wiki/wiki_preview.png';
+import wikiFull from './assets/images/projects/infinite_mind_wiki/wiki_full.png';
+
 export const badukAssets = {
-  intro: badukIntro,
-  gameplay1: badukGameplay1,
-  gameplay2: badukGameplay2,
-  profile: badukProfile,
-  shop: badukShop,
-  tutorial: badukTutorial,
-  beltLevelup: badukBeltLevelup,
-  aiGraph1: badukAiGraph1,
-  aiGraph2: badukAiGraph2,
-  aiGraph3: badukAiGraph3,
+  thumbnail: badukMidgame,
   gallery: [
-    { src: badukGameplay1, caption: 'Tactical board view with move analysis, territory markers, and evaluation' },
-    { src: badukGameplay2, caption: 'In-game sparring match against calibrated AI opponent' },
-    { src: badukIntro, caption: 'Main menu with game modes: Normal, Chinese Opening, Handicap, and Sunjang' },
-    { src: badukTutorial, caption: 'Interactive step-by-step tutorial board for beginner fundamentals' },
-    { src: badukBeltLevelup, caption: 'Belt-based skill progression visualization from 40 kyu to 9 dan' },
-    { src: badukProfile, caption: 'Player profile statistics, win-rate curves, and match records' },
-    { src: badukShop, caption: 'In-game reward system: unlockable boards and stone skins with zero microtransactions' },
-    { src: badukAiGraph1, caption: 'Explainable AI heuristic evaluation curves and state assessment' },
-    { src: badukAiGraph2, caption: 'Monte Carlo tree search branching and territory influence mapping' },
-    { src: badukAiGraph3, caption: 'Comparative position evaluation graph across sequential moves' }
+    { src: badukMidgame, caption: 'A 5×5 match in progress with the last move marked and captured stones in a bowl' },
+    { src: badukIntro, caption: 'Welcome to Go guide with tabs for the basics, ranks, and belts' },
+    { src: badukMatchSetup, caption: 'Match setup in Courtyard Plaza with companion Ding Qianxue and opponent Aletheia' },
+    { src: badukPlay, caption: 'An empty 5×5 board at the start of a match in Courtyard Plaza' },
+    { src: badukAnalysis, caption: 'Game review with a suggested move, an AI score chart, and a guide to Go shapes' },
+    { src: badukPuzzles, caption: 'A 9×9 puzzle that asks Black to find the next move' },
+    { src: badukPuzzle2, caption: 'A life-and-death puzzle that asks Black to capture a white group in the corner' },
+    { src: badukProfile, caption: 'Player profile with rank, match statistics, challenge results, and equipped items' },
+    { src: badukShop, caption: 'In-game shop featuring companions, boosts, and inventory upgrades' }
   ]
 };
 
@@ -58,8 +56,30 @@ export const defenderAssets = {
   ]
 };
 
+export const variniAssets = {
+  thumbnail: variniGameplay,
+  gallery: [
+    {
+      src: variniGameplay,
+      caption:
+        'The Warring Varini development build: main game window with event log, ASCII world map, adjacent-tile scout report, and negotiation screen'
+    }
+  ]
+};
+
 export const anscombesAssets = {
   presentationPdf: amdPresentationPdf
+};
+
+export const egyptianGlyphsAssets = {
+  thumbnail: egyptianGlyphsTerminal,
+  gallery: [
+    {
+      src: egyptianGlyphsTerminal,
+      caption:
+        'Console output: a 10×20 grid of random Egyptian hieroglyphs generated by hand-built UTF-16 surrogate pairs'
+    }
+  ]
 };
 
 export const compiledAssets = {
@@ -70,6 +90,22 @@ export const compiledAssets = {
   tutorial: compiledTutorial,
   dictionary: compiledDictionary,
   passNPlay: compiledPassNPlay,
+  storeRankings: [
+    {
+      rank: '#5',
+      label: 'Education Top Paid',
+      region: 'Canada',
+      src: compiledStoreRankEducation,
+      caption: 'App Store · Top Downloaded · Paid Apps · December 2026 (peak position)'
+    },
+    {
+      rank: '#78',
+      label: 'All Apps Top Paid',
+      region: 'Canada',
+      src: compiledStoreRankAllApps,
+      caption: 'App Store · Top Downloaded · Paid Apps · December 2026 (peak position)'
+    }
+  ],
   gallery: [
     { src: compiledPlayTab2, caption: 'Program Board: Staging instructions into the shared cyclic memory loop with CPU registers (R0–R3) and condition flags (Z, N, C, V)' },
     { src: compiledPlayTab1, caption: 'Command Deck: Tactical card hand management and private objective tracking' },
@@ -77,6 +113,16 @@ export const compiledAssets = {
     { src: compiledTutorial, caption: 'Interactive 20-Lesson Curriculum: Step-by-step instruction covering registers, memory loops, branch jumps, and sabotage' },
     { src: compiledDictionary, caption: 'Card Dictionary: Full reference suite for all 31 executable instructions across Basic, Intermediate, and Advanced tiers' },
     { src: compiledPassNPlay, caption: 'Pass & Play: Same-device turn-based multiplayer with private hands, hidden objectives, and shared CPU execution' }
+  ]
+};
+
+export const wikiAssets = {
+  thumbnail: wikiPreview,
+  gallery: [
+    {
+      src: wikiFull,
+      caption: 'Infinite Mind Pictures internal wiki: home page with Explore navigation, learning modules, search, and the interactive graph view'
+    }
   ]
 };
 

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OG card — Axyl Carefoot-Schulz</title>
+    <!--
+      Source template for public/og-image.jpg (1200x630).
+      Regenerate with Chrome headless:
+        chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+          --window-size=1200,630 --screenshot=og-shot.png og/og-card.html
+      Then convert og-shot.png to public/og-image.jpg at quality ~88.
+      The portrait is the 584x584 original headshot used by the site avatar.
+    -->
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      body {
+        display: block;
+        width: 1200px;
+        background: #e2e8f0;
+        font-family: "Segoe UI", "Segoe UI Variable Display", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      #card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: linear-gradient(132deg, #f8fafc 0%, #eef2ff 52%, #e0f2fe 100%);
+        color: #0f172a;
+      }
+
+      /* Soft background waves, echoing the site's animated backdrop */
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(72px);
+        pointer-events: none;
+      }
+
+      .blob--indigo {
+        top: -190px;
+        right: 230px;
+        width: 460px;
+        height: 460px;
+        background: #c7d2fe;
+        opacity: 0.65;
+      }
+
+      .blob--sky {
+        right: -80px;
+        bottom: -190px;
+        width: 430px;
+        height: 430px;
+        background: #bae6fd;
+        opacity: 0.75;
+      }
+
+      .blob--violet {
+        bottom: -200px;
+        left: -120px;
+        width: 360px;
+        height: 360px;
+        background: #ddd6fe;
+        opacity: 0.55;
+      }
+
+      .dot-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(67, 56, 202, 0.13) 1px, transparent 1px);
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(circle at 87% 18%, #000 0%, transparent 58%);
+        mask-image: radial-gradient(circle at 87% 18%, #000 0%, transparent 58%);
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        width: 726px;
+        height: 100%;
+        padding: 66px 0 54px 72px;
+      }
+
+      .intro {
+        margin: auto 0;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+        color: #4f46e5;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.19em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: #4f46e5;
+        border-radius: 999px;
+      }
+
+      .name {
+        margin: 22px 0 0;
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.038em;
+        line-height: 1.02;
+        color: #0f172a;
+      }
+
+      .name span {
+        display: block;
+      }
+
+      .role {
+        margin: 16px 0 0;
+        color: #4338ca;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+
+      .pitch {
+        max-width: 660px;
+        margin: 20px 0 0;
+        color: #475569;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+
+      
+
+      
+
+      .footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 0;
+        color: #64748b;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+
+      .footer-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #94a3b8;
+      }
+
+      .portrait {
+        position: absolute;
+        z-index: 2;
+        top: 54px;
+        right: 66px;
+        width: 382px;
+        height: 522px;
+      }
+
+      .portrait-accent {
+        position: absolute;
+        inset: 0;
+        border-radius: 30px;
+        background: linear-gradient(140deg, #818cf8 0%, #6366f1 55%, #38bdf8 100%);
+        transform: translate(15px, 15px) rotate(2deg);
+        opacity: 0.9;
+      }
+
+      .portrait-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 30px;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        background: #e2e8f0;
+        box-shadow: 0 34px 60px -18px rgba(49, 46, 129, 0.5), 0 10px 24px -10px rgba(15, 23, 42, 0.25);
+      }
+
+      .portrait-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 0%;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="card">
+      <div class="blob blob--indigo"></div>
+      <div class="blob blob--sky"></div>
+      <div class="blob blob--violet"></div>
+      <div class="dot-grid"></div>
+
+      <div class="content">
+        <div class="intro">
+          <p class="eyebrow">Calgary, Alberta · Canada</p>
+
+          <h1 class="name">
+            <span>Axyl</span>
+            <span>Carefoot-Schulz</span>
+          </h1>
+
+          <p class="role">Applied AI Software Engineer</p>
+
+          <p class="pitch">
+            Bridging Artificial Intelligence, Mathematics, and Software Engineering.
+          </p>
+        </div>
+
+        <div class="footer">
+          <span>axyl-casc.github.io</span>
+          <span class="footer-dot"></span>
+          <span>BSc Computer Science · Mount Royal University 2026</span>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <div class="portrait-accent"></div>
+        <div class="portrait-frame">
+          <img src="portrait.jpg" alt="Portrait of Axyl Carefoot-Schulz" />
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
