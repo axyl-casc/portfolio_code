@@ -23,7 +23,7 @@ export function TagPage({ tag }: { tag: string }) {
               {`Projects & experience tagged "${displayTag}"`}
             </h1>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-base-content/85">
-              {`Explore ${items.length} related ${items.length === 1 ? 'item' : 'items'} from Axyl Carefoot-Schulz, an applied AI software engineer in Calgary.`}
+              {`Explore ${items.length} related ${items.length === 1 ? 'item' : 'items'} from Axyl Carefoot-Schulz, a software developer in Calgary.`}
             </p>
           </div>
           <a href="/" className="btn btn-outline btn-sm rounded-full self-start md:self-center">

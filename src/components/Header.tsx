@@ -11,13 +11,14 @@ import siteIcon from '../assets/images/icon.JPG';
 type NavLink = { label: string; href: string };
 
 type HeaderProps = {
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
   links: NavLink[];
   breadcrumbs: BreadcrumbItem[];
   isHomePage: boolean;
   theme: 'light' | 'dark';
   onThemeChange: (theme: 'light' | 'dark') => void;
+  minimal?: boolean;
 };
 
 export function Header({
@@ -27,7 +28,8 @@ export function Header({
   breadcrumbs,
   isHomePage,
   theme,
-  onThemeChange
+  onThemeChange,
+  minimal = false
 }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,14 +43,49 @@ export function Header({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  if (minimal) {
+    return (
+      <header className="sticky top-0 z-40 w-full transition-all duration-300">
+        <div
+          className={`w-full transition-all duration-300 ${
+            isScrolled
+              ? 'bg-base-100/90 backdrop-blur-md shadow-md border-b border-base-content/10 py-3'
+              : 'bg-base-100/70 backdrop-blur-sm border-b border-base-content/5 py-4'
+          }`}
+        >
+          <div className="container mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+            <a
+              href="/"
+              aria-label="Axyl Carefoot-Schulz home"
+              className="flex min-w-0 items-center gap-2.5 font-bold tracking-tight text-base-content hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-1"
+            >
+              <img
+                src={siteIcon}
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8 shrink-0 rounded-lg object-cover shadow-sm ring-1 ring-base-content/10"
+              />
+              <span className="whitespace-nowrap text-base sm:text-lg">Axyl Carefoot-Schulz</span>
+            </a>
+
+            <div className="flex shrink-0 items-center pl-1 border-l border-base-content/15">
+              <ThemeController theme={theme} onChange={onThemeChange} />
+            </div>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   const socialIconMap = {
     github: theme === 'dark' ? githubIconLight : githubIconDark,
     linkedin: theme === 'dark' ? linkedinIconLight : linkedinIconDark
   } as const;
 
   // Filter regular text links vs icon/external buttons
-  const navItems = links.filter((l) => !/github|linkedin|resume/i.test(l.label));
-  const resumeLink = links.find((l) => /resume/i.test(l.label));
+  const resumeLink = links.find((link) => link.label === 'Résumé');
+  const navItems = links.filter((link) => link !== resumeLink && !/github|linkedin/i.test(link.label));
   const githubLink = links.find((l) => /github/i.test(l.label));
   const linkedinLink = links.find((l) => /linkedin/i.test(l.label));
 
@@ -195,12 +232,12 @@ export function Header({
 
       {/* Subpage Breadcrumb / Title Bar (Only on non-homepages) */}
       {!isHomePage && (
-        <div className="bg-base-200/60 border-b border-base-content/10 py-5">
+        <div className={`bg-base-200/60 border-b border-base-content/10 ${title ? 'py-5' : 'py-3'}`}>
           <div className="container mx-auto px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
               <div>
                 {breadcrumbs.length > 0 && (
-                  <nav aria-label="Breadcrumb" className="mb-2">
+                  <nav aria-label="Breadcrumb" className={title ? 'mb-2' : undefined}>
                     <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-base-content/60">
                       {breadcrumbs.map((item, index) => (
                         <li key={`${item.href}-${item.label}`} className="flex items-center gap-1.5">
@@ -223,9 +260,11 @@ export function Header({
                     </ol>
                   </nav>
                 )}
-                <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
-                  {title}
-                </p>
+                {title && (
+                  <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
+                    {title}
+                  </p>
+                )}
                 {subtitle && (
                   <p className="mt-1 text-sm text-base-content/75 max-w-3xl leading-relaxed">
                     {subtitle}

@@ -217,6 +217,11 @@ ${sitemapUrls}
 
 await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 await fs.writeFile(path.join(distDir, '.nojekyll'), '', 'utf8');
+// Keep previously shared résumé links current when Vite changes the asset hash.
+await fs.copyFile(
+  path.join(root, 'src/assets/Axyl - Resume.pdf'),
+  path.join(distDir, 'assets/Axyl - Resume-Dipju8qt.pdf')
+);
 await fs.rm(ssrDir, { recursive: true, force: true });
 
 console.log(

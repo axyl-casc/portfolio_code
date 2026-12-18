@@ -95,7 +95,7 @@ export const techItems: TechItem[] = [
     projects: [
       { name: 'Fancy Pants Outfitters', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' },
       { name: 'Go Library', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
-      { name: 'Infinite Mind Games Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
+      { name: 'Infinite Mind Pictures Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' }
     ],
     tags: ['React', 'TypeScript', 'Web Development', 'Frontend', 'UI/UX'],
@@ -137,7 +137,7 @@ export const techItems: TechItem[] = [
     ],
     projects: [
       { name: 'Fancy Pants Outfitters', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' },
-      { name: 'Infinite Mind Games Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
+      { name: 'Infinite Mind Pictures Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
       { name: 'Go Library', slug: 'go-library', url: 'https://github.com/axyl-casc/GoLibrary' },
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' }
     ],
@@ -158,8 +158,7 @@ export const techItems: TechItem[] = [
     ],
     projects: [
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' },
-      { name: 'Fancy Pants Outfitters', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' },
-      { name: 'GoGuesser', slug: 'goguesser', url: 'https://goguesser.onrender.com/' }
+      { name: 'Fancy Pants Outfitters', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' }
     ],
     tags: ['Tailwind CSS', 'UI/UX', 'Frontend'],
     featured: false
@@ -195,7 +194,7 @@ export const techItems: TechItem[] = [
       'Build pipelines converting Markdown repositories into static sites'
     ],
     projects: [
-      { name: 'Infinite Mind Games Wiki Docs', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' }
+      { name: 'Infinite Mind Pictures Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' }
     ],
     tags: ['Web Development', 'TypeScript', 'Productivity', 'Documentation'],
     featured: false
@@ -412,6 +411,24 @@ export const techItems: TechItem[] = [
     tags: ['Systems Programming', 'Linux', 'Automation'],
     featured: false
   },
+  {
+    id: 'google-apps-script',
+    name: 'Google Apps Script',
+    category: 'backend',
+    badge: 'Workspace Automation',
+    tier: 'shipped',
+    description: 'JavaScript-based automation for Google Sheets and Docs workflows during the Infinite Mind Pictures internship, covering recurring reporting, data entry, and document updates.',
+    highlights: [
+      'Automated Google Sheets and Docs workflows with reusable Apps Script functions',
+      'JavaScript-based tooling for recurring internal reporting and content maintenance',
+      'Worked alongside the Quartz/React internal documentation platform'
+    ],
+    projects: [
+      { name: 'Infinite Mind Pictures Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' }
+    ],
+    tags: ['Google Apps Script', 'Automation', 'Backend'],
+    featured: false
+  },
 
   // ================= DATABASE =================
   {
@@ -520,7 +537,7 @@ export const techItems: TechItem[] = [
     projects: [
       { name: 'Portfolio Website', slug: 'axyl-casc-portfolio-website', url: 'https://github.com/axyl-casc/portfolio_code' },
       { name: 'Fancy Pants Outfitters Demo', slug: 'fancy-pants-outfitters-react-demo', url: 'https://acare3.github.io/4513_2_website/' },
-      { name: 'Infinite Mind Games Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
+      { name: 'Infinite Mind Pictures Wiki', slug: 'infinite-mind-games-wiki-docs', url: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/' },
       { name: 'Compiled (iOS & Android Strategy Game)', slug: 'assembly-board-game', url: 'https://axyl-casc.github.io/CompiledWebsite/' },
       { name: 'CPU Scheduler', slug: 'cpu-scheduler', url: 'https://axyl-casc.github.io/Scheduler-Designer/' },
       { name: 'Daily Training Game', slug: 'daily-training-game', url: 'https://axyl-casc.github.io/TrainingGame/' },
@@ -535,11 +552,11 @@ export const techItems: TechItem[] = [
     category: 'server',
     badge: 'Commercial Desktop Release',
     tier: 'shipped',
-    description: 'Published Companion Baduk as a paid Early Access title: store page, pricing, AI-content disclosure, and a community feedback roadmap driving development priorities.',
+    description: 'Published Companion Baduk as a paid Early Access title: store page, pricing, AI-content disclosure, and a Steam community forum for player feedback.',
     highlights: [
-      'Store listing, pricing, and Early Access roadmap published Oct 2026',
+      'Store listing and pricing live since Oct 2026',
       'AI-generated content disclosure per Steam requirements',
-      'Community feedback forum shaping the development roadmap'
+      'Steam community forum for player reports and suggestions'
     ],
     projects: [
       { name: 'Companion Baduk', slug: 'beginner-go-ai-game', url: 'https://axyl-casc.github.io/CompanionBadukWebsite/' }
@@ -682,8 +699,8 @@ export const PROJECT_STACK_PROFILES: ProjectStackProfile[] = [
     liveUrl: 'https://goguesser.onrender.com/',
     repoUrl: 'https://github.com/axyl-casc/GoGuesser',
     role: 'Full-Stack Developer & Real-time Architect',
-    summary: 'Deployed realtime service where players predict professional Go moves: session auth, sanitized rate-limited chat, 100 ms vote broadcasts, and an automated Node test suite.',
-    frontend: ['Vanilla HTML5 / CSS3 / JavaScript', 'Tailwind CSS & DaisyUI', 'Data Viz & Board Interfaces (Canvas / WGo.js)'],
+    summary: 'Players join with a display name and vote on Go moves. Socket.IO broadcasts the totals on every change and every 100 ms. The Node.js server also handles sessions and rate-limited chat.',
+    frontend: ['Vanilla HTML5 / CSS3 / JavaScript', 'Data Viz & Board Interfaces (Canvas / WGo.js)'],
     backend: ['Node.js', 'Express.js', 'Node.js Test Runner (node --test)'],
     database: ['Browser LocalStorage & Offline Cache'],
     server: ['Render (onrender.com)', 'REST & WebSocket Protocol APIs']
@@ -734,13 +751,13 @@ export const PROJECT_STACK_PROFILES: ProjectStackProfile[] = [
     server: []
   },
   {
-    projectName: 'Infinite Mind Games Wiki (Company-Internal Platform)',
+    projectName: 'Infinite Mind Pictures Wiki (Company-Internal Platform)',
     projectSlug: 'infinite-mind-games-wiki-docs',
     liveUrl: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/',
     role: 'Documentation Architect & Tooling Developer',
     summary: 'Internal knowledge base for a game studio: graph-based navigation, full-text search, TSX component overrides, and an automated Python image pipeline.',
     frontend: ['Quartz 4', 'React', 'TypeScript'],
-    backend: ['Python'],
+    backend: ['Python', 'Google Apps Script'],
     database: [],
     server: ['GitHub Pages (Static Hosting)']
   },

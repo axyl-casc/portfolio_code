@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Layout } from './layouts/Layout';
 import { HomePage } from './pages/HomePage';
+import { AppsPage } from './pages/AppsPage';
 import { OtherProjectsPage } from './pages/OtherProjectsPage';
 import { OtherHobbiesPage } from './pages/OtherHobbiesPage';
 import { ProjectPage } from './pages/ProjectPage';
@@ -105,6 +106,19 @@ function App({ path }: AppProps) {
     onThemeChange: handleThemeChange
   };
 
+  if (route.kind === 'apps') {
+    return (
+      <Layout
+        {...layoutProps}
+        title="Apps"
+        subtitle="Apps by Axyl Carefoot-Schulz."
+        headerVariant="minimal"
+      >
+        <AppsPage />
+      </Layout>
+    );
+  }
+
   if (route.kind === 'tech-stack') {
     return (
       <Layout
@@ -119,11 +133,7 @@ function App({ path }: AppProps) {
 
   if (route.kind === 'project') {
     return (
-      <Layout
-        {...layoutProps}
-        title={route.project.title}
-        subtitle={route.project.highlight || 'Project case study.'}
-      >
+      <Layout {...layoutProps}>
         <ProjectPage project={route.project} />
       </Layout>
     );
@@ -174,11 +184,7 @@ function App({ path }: AppProps) {
   }
 
   return (
-    <Layout
-      {...layoutProps}
-      title="Axyl Carefoot-Schulz"
-      subtitle="Applied AI Software Engineer · Shipped Products on Steam, App Store & Google Play · Full-Stack & Systems"
-    >
+    <Layout {...layoutProps}>
       <HomePage />
     </Layout>
   );

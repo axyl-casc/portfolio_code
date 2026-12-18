@@ -7,13 +7,14 @@ import resumeUrl from '../assets/Axyl - Resume.pdf?url';
 
 type LayoutProps = {
   path: string;
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
   seo: SeoData;
   breadcrumbs: BreadcrumbItem[];
   children: ReactNode;
   theme: 'light' | 'dark';
   onThemeChange: (theme: 'light' | 'dark') => void;
+  headerVariant?: 'default' | 'minimal';
 };
 
 const homeLinks = [
@@ -46,8 +47,10 @@ export function Layout({
   breadcrumbs,
   children,
   theme,
-  onThemeChange
+  onThemeChange,
+  headerVariant = 'default'
 }: LayoutProps) {
+  const isMinimalHeader = headerVariant === 'minimal';
   const links = path === '/' ? homeLinks : defaultLinks;
   const [showScrollTop, setShowScrollTop] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -153,16 +156,18 @@ export function Layout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <button
-          type="button"
-          className={`scroll-top-button ${showScrollTop ? 'scroll-top-button--visible' : 'scroll-top-button--hidden'}`}
-          onClick={handleScrollToTop}
-          aria-label="Scroll to top"
-          tabIndex={showScrollTop ? 0 : -1}
-          aria-hidden={!showScrollTop}
-        >
-          ↑
-        </button>
+        {!isMinimalHeader && (
+          <button
+            type="button"
+            className={`scroll-top-button ${showScrollTop ? 'scroll-top-button--visible' : 'scroll-top-button--hidden'}`}
+            onClick={handleScrollToTop}
+            aria-label="Scroll to top"
+            tabIndex={showScrollTop ? 0 : -1}
+            aria-hidden={!showScrollTop}
+          >
+            ↑
+          </button>
+        )}
         <Header
           title={title}
           subtitle={subtitle}
@@ -171,6 +176,7 @@ export function Layout({
           isHomePage={path === '/'}
           theme={theme}
           onThemeChange={onThemeChange}
+          minimal={isMinimalHeader}
         />
         {children}
         <Footer />

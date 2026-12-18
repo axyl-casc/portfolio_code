@@ -13,6 +13,7 @@ export const experienceItems: ExperienceItem[] = [
       'Helped lead the development of an internal documentation and knowledge-sharing platform using Quartz 4, a React-based static site framework, to improve organization, onboarding, communication, and resource accessibility across the company.',
       'Worked extensively with React, TypeScript, TSX components, Markdown content systems, and custom styling to refine visual design, improve navigation, and enhance overall user experience throughout the platform.',
       'Designed and structured technical and support documentation with a strong focus on clarity, maintainability, accessibility, and long-term usability for both technical and non-technical team members.',
+      'Automated Google Sheets and Google Docs workflows with Google Apps Script, streamlining recurring data entry, reporting, and document updates across internal teams.',
       'Created a dedicated resource portal for Infinite Mind’s neurodivergent community and partners, emphasizing inclusive UI/UX principles, accessibility-focused layouts, readable information architecture, and supportive digital experiences.',
       'Developed a beginner-friendly Java programming course for children using Robocode, designing interactive lessons, coding exercises, and game-based learning activities that introduced object-oriented programming and problem-solving concepts.',
       'Collaborated with team members on content organization, platform improvements, design feedback, and educational material development within a fast-paced creative and technical environment.'
@@ -21,6 +22,8 @@ export const experienceItems: ExperienceItem[] = [
       'Quartz 4',
       'React',
       'TypeScript',
+      'Google Apps Script',
+      'Automation',
       'UI/UX',
       'Accessibility',
       'Documentation',
@@ -49,7 +52,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     title: 'Mover & IT Support',
-    meta: 'Darwin’s Moving & Deliveries Inc. · 2018 – 2026 · Calgary, AB',
+    meta: 'Darwin’s Moving & Deliveries Inc. · 2018 – Present · Calgary, AB',
     details: [
       'Provided technical setup, troubleshooting, and IT support for company systems, client devices, computers, printers, and hardware/software issues.',
       'Diagnosed technical problems, configured systems, and resolved connectivity issues to keep day-to-day operations running.',

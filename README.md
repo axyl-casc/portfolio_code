@@ -77,6 +77,7 @@ The production build is a static, prerendered site. `npm run build` does three t
 Generated routes:
 
 - `/` → `dist/index.html`
+- `/apps` → `dist/apps.html`
 - `/other_projects` → `dist/other_projects.html`
 - `/other_hobbies` → `dist/other_hobbies.html`
 - `/tech-stack` → `dist/tech-stack.html`
@@ -105,6 +106,7 @@ This project uses **path detection in `src/router.ts`** (instead of React Router
 Supported paths include:
 
 - `/` → Home page
+- `/apps` → Mobile-friendly app links page for Compiled and Companion Baduk
 - `/other_projects` → Extended projects listing
 - `/other_hobbies` → Extended hobbies listing
 - `/tech-stack` → Interactive technology stack

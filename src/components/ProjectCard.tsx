@@ -3,6 +3,7 @@ import type { Project } from '../types';
 import { getTagHue } from '../utils/tagColors';
 import { tagPath } from '../utils/tags';
 import { FadeImage } from './FadeImage';
+import { ProjectClip } from './ProjectClip';
 
 export function ProjectCard({
   project,
@@ -36,7 +37,9 @@ export function ProjectCard({
             : 'aspect-[16/9] w-full'
         }`}
       >
-        {project.thumbnail ? (
+        {project.demoClip ? (
+          <ProjectClip project={project} compact />
+        ) : project.thumbnail ? (
           <FadeImage
             src={project.thumbnail}
             alt={`${project.title} preview`}
@@ -44,18 +47,6 @@ export function ProjectCard({
             className="max-h-full max-w-full w-auto h-auto object-contain p-1.5 rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
             showSkeleton={true}
           />
-        ) : project.slug === 'goguesser' ? (
-          <div className="h-full w-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-indigo-950/40 via-base-200 to-sky-950/30 text-center select-none">
-            <div className="flex items-center gap-3 mb-2">
-              <span className="inline-block w-7 h-7 rounded-full bg-slate-900 border-2 border-slate-600 shadow-md" />
-              <span className="text-xs font-mono px-2 py-0.5 rounded bg-primary/20 text-primary border border-primary/30">
-                100ms Sync
-              </span>
-              <span className="inline-block w-7 h-7 rounded-full bg-white border-2 border-slate-300 shadow-md" />
-            </div>
-            <p className="text-base font-bold text-base-content tracking-wide">GoGuesser</p>
-            <p className="text-xs text-base-content/70 mt-1">Real-Time Multiplayer SGF Guessing Engine</p>
-          </div>
         ) : project.slug === 'anscombes-quartet-research' ? (
           <div className="h-full w-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-purple-950/40 via-base-200 to-indigo-950/30 text-center select-none">
             <div className="flex items-center gap-4 mb-2">
@@ -84,7 +75,7 @@ export function ProjectCard({
               Flagship Project
             </span>
           )}
-          {(project.slug === 'goguesser' || project.slug === 'assembly-board-game') && (
+          {project.slug === 'assembly-board-game' && (
             <span className="badge badge-success font-semibold text-xs shadow-md text-slate-950">
               Shipped App
             </span>
@@ -220,7 +211,7 @@ export function ProjectCard({
           </a>
         </div>
         {project.demoNote && (
-          <p className="text-[11px] text-base-content/60 leading-snug">{project.demoNote}</p>
+          <p className="text-sm text-base-content/80 leading-snug">{project.demoNote}</p>
         )}
       </div>
     </div>

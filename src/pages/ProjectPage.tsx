@@ -4,6 +4,8 @@ import type { Project } from '../types';
 import { getTagHue } from '../utils/tagColors';
 import { tagPath, tagsMatch } from '../utils/tags';
 import { FadeImage } from '../components/FadeImage';
+import { BadukPosition } from '../components/BadukPosition';
+import { ProjectClip } from '../components/ProjectClip';
 
 export function ProjectPage({ project }: { project: Project }) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -44,20 +46,9 @@ export function ProjectPage({ project }: { project: Project }) {
   return (
     <main id="main-content" className="site-main flex-1 space-y-10 py-6" tabIndex={-1}>
       {/* Top Header Card */}
-      <section className="max-w-5xl mx-auto content-card p-6 sm:p-10 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+      <section className="max-w-5xl mx-auto content-card p-5 sm:p-8 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 lg:gap-6">
           <div className="space-y-3 min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <a
-                href={backHref}
-                className="shrink-0 whitespace-nowrap text-xs font-semibold text-primary hover:underline"
-              >
-                {backLabel}
-              </a>
-              {project.section === 'featured' && (
-                <span className="badge badge-primary badge-sm font-semibold whitespace-nowrap py-1.5 px-3 h-auto leading-tight">Featured Project</span>
-              )}
-            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-base-content">
               {project.title}
             </h1>
@@ -67,13 +58,13 @@ export function ProjectPage({ project }: { project: Project }) {
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:justify-end">
+          <div className={`flex flex-wrap items-center gap-2 sm:gap-3 self-start lg:justify-end ${project.demoNote ? 'lg:max-w-sm' : 'lg:max-w-md'}`}>
             {liveUrl ? (
               <a
                 href={liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-primary btn-sm sm:btn-md rounded-full px-6 shadow-md"
+                className="btn btn-primary btn-sm sm:btn-md rounded-full sm:px-6 shadow-md"
               >
                 {project.demoLabel || 'Live Project'} ↗
               </a>
@@ -151,7 +142,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline btn-sm sm:btn-md rounded-full px-6 font-medium inline-flex items-center gap-2 group"
+                className="btn btn-outline btn-sm sm:btn-md rounded-full sm:px-6 font-medium inline-flex items-center gap-2 group"
               >
                 <svg
                   className="w-4 h-4 fill-current shrink-0"
@@ -164,17 +155,29 @@ export function ProjectPage({ project }: { project: Project }) {
                     d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
                   />
                 </svg>
-                <span>GitHub Repository</span>
+                <span>Source</span>
                 <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   ↗
                 </span>
               </a>
             )}
+            {project.demoNote && (
+              <p className="w-full text-sm leading-snug text-base-content/80 lg:text-right">
+                {project.demoNote}
+              </p>
+            )}
           </div>
         </div>
 
-        {project.demoNote && (
-          <p className="text-xs text-base-content/60 leading-snug">{project.demoNote}</p>
+        {project.decision && (
+          <div className={`grid items-center gap-5 border-t border-base-content/10 pt-6 ${project.demoClip ? 'md:grid-cols-[1.3fr_1fr]' : ''}`}>
+            {project.demoClip && <ProjectClip project={project} />}
+            <div className="space-y-2">
+              <h2 className="text-xl font-bold text-primary">{project.decision.title}</h2>
+              <p className="leading-relaxed text-base-content/85">{project.decision.description}</p>
+            </div>
+            {project.slug === 'beginner-go-ai-game' && <BadukPosition />}
+          </div>
         )}
 
         {/* Traction */}
@@ -417,6 +420,65 @@ export function ProjectPage({ project }: { project: Project }) {
                 <p className="text-sm sm:text-base text-base-content/85 leading-relaxed pt-2">
                   {project.caseStudy.architectureDescription}
                 </p>
+              )}
+            </div>
+          )}
+
+          {/* Verification & Balance */}
+          {project.caseStudy.verification && (
+            <div className="content-card p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-xl font-bold text-primary">Verification &amp; Balance</h2>
+                <span className="badge badge-outline text-xs whitespace-nowrap py-2 px-3 h-auto leading-tight shrink-0 font-medium">Quality Gate</span>
+              </div>
+
+              <p className="text-sm sm:text-base text-base-content/85 leading-relaxed">
+                {project.caseStudy.verification.summary}
+              </p>
+
+              {project.caseStudy.verification.metrics && project.caseStudy.verification.metrics.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {project.caseStudy.verification.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="rounded-xl border border-base-content/10 bg-base-200/50 p-3 text-center"
+                    >
+                      <div className="text-xl font-extrabold text-primary">{metric.value}</div>
+                      <div className="text-[11px] text-base-content/70 leading-tight mt-0.5">{metric.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {project.caseStudy.verification.steps && project.caseStudy.verification.steps.length > 0 && (
+                <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {project.caseStudy.verification.steps.map((step, idx) => (
+                    <li
+                      key={step.title}
+                      className="p-4 rounded-xl bg-base-200/60 border border-base-content/10 space-y-1.5"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="badge badge-primary badge-sm font-bold">{idx + 1}</span>
+                        <h3 className="font-bold text-sm text-base-content">{step.title}</h3>
+                      </div>
+                      <p className="text-xs text-base-content/80 leading-relaxed">{step.description}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {project.caseStudy.verification.highlights && project.caseStudy.verification.highlights.length > 0 && (
+                <ul className="grid sm:grid-cols-2 gap-3 text-sm text-base-content/85 leading-relaxed">
+                  {project.caseStudy.verification.highlights.map((highlight, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-base-200/50 border border-base-content/10"
+                    >
+                      <span className="text-primary font-bold text-base shrink-0">✦</span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           )}

@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { ProjectCard } from "../components/ProjectCard";
 import { projects } from "../projects";
 import { experienceItems } from "../experience";
@@ -62,12 +62,6 @@ function DegreePreview({ diploma }: { diploma: NonNullable<EducationItem["diplom
 }
 
 export function HomePage() {
-  const [isProfileLoaded, setIsProfileLoaded] = useState(
-    () =>
-      typeof document === 'undefined' ||
-      document.documentElement.dataset.prerendered === 'true'
-  );
-
   const featuredProjects = projects.filter((p) => p.section === "featured");
   const flagshipProject = featuredProjects.find((p) => p.slug === "beginner-go-ai-game");
   const otherFeatured = featuredProjects.filter((p) => p.slug !== "beginner-go-ai-game");
@@ -83,164 +77,69 @@ export function HomePage() {
 
   return (
     <main id="main-content" className="site-main space-y-16 py-4" tabIndex={-1}>
-      {/* ─── HERO SECTION ─── */}
-      <section className="relative overflow-hidden rounded-3xl border border-base-content/10 bg-base-100/90 p-8 sm:p-12 shadow-xl backdrop-blur-xl">
-        <div className="flex flex-col-reverse lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-12">
-          <div className="space-y-6 max-w-2xl">
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
-              Applied AI Software Engineer · Calgary, Alberta
-            </div>
-
-            {/* Main heading */}
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-3xl border border-base-content/10 bg-base-100/90 p-6 sm:p-10 shadow-xl backdrop-blur-xl">
+        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-4 sm:grid-cols-[1fr_auto] sm:gap-x-8">
+          <div className="relative group sm:col-start-2 sm:row-span-2">
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-primary to-accent opacity-40 blur-lg transition duration-500 group-hover:opacity-75" />
+            <img
+              src={profilePicture}
+              alt="Axyl Carefoot-Schulz"
+              width={146}
+              height={146}
+              className="relative h-14 w-14 sm:h-32 sm:w-32 lg:h-48 lg:w-48 rounded-full object-cover border-2 sm:border-4 border-base-100 shadow-2xl"
+              decoding="async"
+            />
+          </div>
+          <p className="text-sm font-medium text-base-content/70 sm:col-start-1 sm:row-start-1">
+            Calgary, Alberta · Open to remote work
+          </p>
+          <div className="col-span-2 min-w-0 space-y-5 max-w-2xl sm:col-span-1 sm:col-start-1">
             <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-base-content">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-base-content text-balance">
                 Axyl Carefoot-Schulz
               </h1>
+              <p className="text-lg sm:text-xl font-semibold text-primary text-balance">
+                Software Developer | Full-Stack &amp; Applied AI
+              </p>
             </div>
-
-            {/* Grounded pitch */}
             <p className="text-base sm:text-lg text-base-content/85 leading-relaxed">
-              I build and ship applied-AI products: an explainable Go engine with an on-device LLM on Steam,
-              a commercial iOS and Android strategy game on the App Store and Google Play, and a real-time
-              multi-user web service. BSc Computer Science (Mount Royal University, 2026) with a Mathematics
-              cognate. Open to applied AI, AI systems, R&amp;D, and full-stack product roles in Calgary or remote.
-            </p>
-
-            {/* Shipped traction strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-              {[
-                { value: "2", label: "Commercial products shipped" },
-                { value: "#5", label: "Peak — Apple Canada Education Top Paid" },
-                { value: "~40", label: "Monthly active players (Compiled)" },
-                { value: "2", label: "Research presentations" }
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl border border-base-content/10 bg-base-200/50 p-3 text-center"
-                >
-                  <div className="text-xl font-extrabold text-primary">{stat.value}</div>
-                  <div className="text-[11px] text-base-content/70 leading-tight mt-0.5">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick Core Tech Strip */}
-            <div className="space-y-2 pt-1">
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  "TypeScript",
-                  "JavaScript",
-                  "React",
-                  "Tailwind CSS",
-                  "Node.js",
-                  "Express.js",
-                  "Python",
-                  "C / C++",
-                  "SQL",
-                  "Linux"
-                ].map((tech) => (
-                  <a
-                    key={tech}
-                    href={tagPath(tech)}
-                    className="tag-badge"
-                    style={{ "--tag-hue": getTagHue(tech) } as CSSProperties}
-                  >
-                    {tech}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Strong CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              <a
-                href="https://github.com/axyl-casc"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-outline hero-cta rounded-full px-6 font-medium gap-2 border-base-content/25 text-base-content hover:bg-base-200 hover:text-base-content hover:border-base-content/50 transition-all shadow-sm hover:shadow hover:-translate-y-0.5 group"
-              >
-                <svg
-                  className="w-4 h-4 fill-current shrink-0"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                  />
-                </svg>
-                <span>GitHub</span>
-                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
+              I shipped{" "}
+              <a className="link decoration-primary/50 underline-offset-4 font-semibold hover:text-primary" href="/projects/beginner-go-ai-game">
+                Companion Baduk
               </a>
+              , a Go tutor on Steam that explains moves offline. At{" "}
+              <a className="link decoration-primary/50 underline-offset-4 font-semibold hover:text-primary" href="/projects/infinite-mind-games-wiki-docs">
+                Infinite Mind Pictures
+              </a>
+              , I helped build a TypeScript wiki where developers and educators share guides and lessons.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <a
                 href={resumeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-ghost hero-cta rounded-full px-6 font-semibold text-primary hover:bg-primary/10 border border-primary/30 hover:border-primary/60 transition-all shadow-sm hover:shadow hover:-translate-y-0.5 gap-2 group"
+                className="btn btn-primary rounded-full px-3 sm:px-5 shadow-sm"
               >
-                <span>Résumé (PDF)</span>
-                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
+                Résumé (PDF) <span aria-hidden="true">↗︎</span>
               </a>
-              <a
-                href="mailto:axylschulz0@gmail.com"
-                className="btn btn-outline hero-cta rounded-full px-6 font-medium gap-2 border-base-content/25 text-base-content hover:bg-base-200 hover:text-base-content hover:border-base-content/50 transition-all shadow-sm hover:shadow hover:-translate-y-0.5"
-              >
-                <span>Email Me</span>
+              <a href="#projects" className="btn btn-outline hero-cta rounded-full px-3 sm:px-5">
+                View projects <span aria-hidden="true">↓</span>
               </a>
-              <a
-                href="https://www.linkedin.com/in/axyl-carefoot-schulz-7b3024200/"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost hero-cta rounded-full px-6 font-medium text-base-content/85 hover:bg-base-200 hover:text-base-content transition-all hover:-translate-y-0.5 gap-2"
-              >
-                <span>LinkedIn</span>
-                <span className="text-xs">↗</span>
+              <a href="mailto:axylschulz0@gmail.com" className="link link-hover px-2 text-sm font-semibold">
+                Email me
               </a>
             </div>
           </div>
-
-          {/* Profile Photo */}
-          {profilePicture && (
-            <div className="flex justify-center lg:justify-end shrink-0">
-              <div className="relative group">
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-primary to-accent opacity-40 blur-lg transition duration-500 group-hover:opacity-75" />
-                <img
-                  src={profilePicture}
-                  alt="Axyl Carefoot-Schulz, Applied AI Software Engineer"
-                  width={146}
-                  height={146}
-                  className={`relative h-40 w-40 sm:h-48 sm:w-48 rounded-full object-cover border-4 border-base-100 shadow-2xl transition-all duration-500 ${isProfileLoaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-95"
-                    }`}
-                  loading="eager"
-                  decoding="async"
-                  onLoad={() => setIsProfileLoaded(true)}
-                />
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
       {/* ─── FEATURED PROJECTS (CENTERPIECE) ─── */}
       <section id="projects" className="space-y-8 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-base-content/10 pb-4">
-          <div>
-            <div className="inline-block text-xs font-bold uppercase tracking-wider text-primary mb-1">
-              Shipped &amp; Engineered
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content">
-              Featured Projects
-            </h2>
-            <p className="mt-1 text-base text-base-content/75 max-w-2xl leading-relaxed">
-              Shipped products and systems: applied AI, real-time multi-user services, a company-internal platform, commercial mobile, and presented research.
-            </p>
-          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content">
+            Featured Projects
+          </h2>
           <div className="flex items-center gap-3">
             <a
               href="/other_projects"
@@ -305,12 +204,12 @@ export function HomePage() {
               </div>
               <h3 className="text-lg font-bold text-base-content">Explainable AI for Go</h3>
               <p className="text-sm text-base-content/85 leading-relaxed">
-                Designed a custom Go AI engine that translates complex board topology, cutting points, and liberty counts into human-readable instructional sentences. Avoids opaque neural network outputs in favor of actionable feedback.
+                I built a Python engine that scores possible moves and keeps the tactical reasons for each one. A player can see how capturing a stone compares with connecting two groups.
               </p>
             </div>
-            <div className="text-xs text-primary font-semibold pt-3 border-t border-base-content/10">
-              Showcase: Companion Baduk
-            </div>
+            <a href="/projects/beginner-go-ai-game" className="text-xs text-primary font-semibold pt-3 border-t border-base-content/10 hover:underline">
+              Compare three moves in Companion Baduk →
+            </a>
           </div>
 
           <div className="content-card p-6 flex flex-col justify-between space-y-4">
@@ -557,12 +456,12 @@ export function HomePage() {
               </div>
 
               <ul className="space-y-2.5 text-sm text-base-content/85 leading-relaxed">
-                {item.title.includes("Infinite Mind") ? (
+                {item.meta.includes("Infinite Mind") ? (
                   <>
                     <li>• Built and maintained an internal documentation and knowledge platform using Quartz 4, React, TypeScript, and Markdown to streamline cross-functional onboarding and developer collaboration.</li>
                     <li>• Developed an accessibility-focused resource portal supporting neurodivergent users and partners with high-contrast, clear information hierarchy and inclusive UI patterns.</li>
                     <li>• Designed and delivered interactive Java programming curriculum for children using Robocode, teaching object-oriented fundamentals and logic through game-based exercises.</li>
-                    <li>• Engineered automated Python (Pillow) image optimization scripts integrated into build pipelines and managed continuous deployment workflows to GitHub Pages.</li>
+                    <li>• Automated internal Google Sheets and Docs workflows with Google Apps Script, and engineered Python (Pillow) image optimization scripts integrated into build pipelines and GitHub Pages deployment.</li>
                     <li>• Collaborated closely with technical developers, educators, and leadership to rapidly incorporate feedback and improve usability.</li>
                   </>
                 ) : item.title.includes("Tutor") ? (
@@ -678,7 +577,7 @@ export function HomePage() {
           </p>
 
           <p>
-            I ship commercial products end to end: store listings, pricing, localization in eight languages, Early Access roadmaps, and player feedback loops across Steam, the App Store, and Google Play. On the research side, I presented statistical analysis at MRU Research Days and the Alberta Mathematics Dialogue (PIMS).
+            I ship commercial products end to end: store listings, pricing, localization in eight languages, and post-launch support across Steam, the App Store, and Google Play. On the research side, I presented statistical analysis at MRU Research Days and the Alberta Mathematics Dialogue (PIMS).
           </p>
         </div>
       </section>

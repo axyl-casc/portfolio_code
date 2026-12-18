@@ -1,4 +1,5 @@
 import profilePicture from './assets/images/pfp/resized_pfp.jpeg';
+import { apps } from './apps';
 import { hobbies } from './hobbies';
 import { projects } from './projects';
 import type { Route } from './router';
@@ -9,19 +10,20 @@ export const SITE_URL = 'https://axyl-casc.github.io';
 export const SITE_NAME = 'Axyl Carefoot-Schulz';
 export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
+const HOME_TITLE = `${SITE_NAME} | Software Developer | Full-Stack & Applied AI`;
 const DEFAULT_OG_ALT =
-  'Portrait of Axyl Carefoot-Schulz, Applied AI Software Engineer, with selected work: Companion Baduk and GoGuesser.';
+  'Axyl Carefoot-Schulz, software developer in Calgary specializing in full-stack development and applied AI.';
 const HOME_DESCRIPTION =
-  'Applied AI software engineer in Calgary shipping commercial products on Steam, the App Store, and Google Play: explainable AI, on-device LLMs, and real-time web apps.';
+  'Calgary software developer building full-stack web apps and applied AI tools. Explore Companion Baduk, the Infinite Mind Pictures wiki and GoGuesser.';
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large';
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const PROJECT_DESCRIPTION_OVERRIDES: Record<string, string> = {
   'beginner-go-ai-game':
-    'Companion Baduk is a commercial Go-learning app on Steam with an explainable AI engine, on-device LLM move explanations, and adaptive AI opponents.',
+    'See how Companion Baduk compares a KataGo recommendation with a move a beginner can explain. Explore the Python engine behind this offline Go tutor on Steam.',
   goguesser:
-    'GoGuesser is a real-time multiplayer Go game with 100 ms vote sync, AI-vs-pro move analysis, automated SGF puzzles, and moderated chat.',
+    'Watch GoGuesser players vote on the next move in real time. Try the Node.js and Socket.IO demo with a display name. No account required.',
   'anscombes-quartet-research':
     "Presented research replicating Anscombe's Quartet with vectorized regression, statistical visualization, and exploratory data analysis in Python.",
   'infinite-mind-games-wiki-docs':
@@ -211,9 +213,9 @@ function personJsonLd(): Record<string, unknown> {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE_NAME,
-    jobTitle: 'Applied AI Software Engineer',
+    jobTitle: 'Software Developer',
     description:
-      'Applied AI software engineer in Calgary, Alberta, building explainable AI systems, on-device language models, real-time web services, and commercial software.',
+      'Software developer in Calgary, Alberta, building full-stack web applications, explainable AI systems and on-device language tools.',
     url: `${SITE_URL}/`,
     email: 'mailto:axylschulz0@gmail.com',
     image: absoluteUrl(profilePicture),
@@ -244,7 +246,7 @@ function personJsonLd(): Record<string, unknown> {
     ],
     hasOccupation: {
       '@type': 'Occupation',
-      name: 'Applied AI Software Engineer',
+      name: 'Software Developer',
       occupationalCategory: 'Software Development'
     },
     knowsLanguage: ['English'],
@@ -272,7 +274,7 @@ function profilePageJsonLd(): Record<string, unknown> {
     '@type': 'ProfilePage',
     '@id': `${SITE_URL}/#profile`,
     url: `${SITE_URL}/`,
-    name: `${SITE_NAME} | Applied AI Software Engineer`,
+    name: HOME_TITLE,
     description: HOME_DESCRIPTION,
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': PERSON_ID },
@@ -406,6 +408,8 @@ export function getBreadcrumbs(route: Route): BreadcrumbItem[] {
   switch (route.kind) {
     case 'home':
       return [];
+    case 'apps':
+      return [home, { label: 'Apps', href: '/apps', current: true }];
     case 'projects':
       return [home, { label: 'Projects', href: '/other_projects', current: true }];
     case 'project':
@@ -451,7 +455,7 @@ export function getSeo(route: Route): SeoData {
   switch (route.kind) {
     case 'home': {
       return {
-        title: `${SITE_NAME} | Applied AI Software Engineer`,
+        title: HOME_TITLE,
         description: HOME_DESCRIPTION,
         canonicalPath: '/',
         canonicalUrl: `${SITE_URL}/`,
@@ -459,11 +463,44 @@ export function getSeo(route: Route): SeoData {
         ogType: 'website',
         ...defaultImageSeo(),
         keywords:
-          'Axyl Carefoot-Schulz, Applied AI Software Engineer, AI Systems Engineer, Full-Stack Product Engineer, TypeScript, React, Python, Node.js, On-device LLM, Calgary',
+          'Axyl Carefoot-Schulz, Software Developer, Full-Stack Developer, Applied AI, TypeScript, React, Python, Node.js, On-device LLM, Calgary',
         priority: 1,
         jsonLd: {
           '@context': 'https://schema.org',
           '@graph': [personJsonLd(), websiteJsonLd(), profilePageJsonLd()]
+        }
+      };
+    }
+
+    case 'apps': {
+      const title = `Apps — Compiled & Companion Baduk | ${SITE_NAME}`;
+      const description = truncate(
+        'Two apps by Axyl Carefoot-Schulz: Compiled, a strategy board game for iOS and Android, and Companion Baduk, a Go-learning game for Windows on Steam.'
+      );
+      const canonicalUrl = absoluteUrl('/apps');
+      const items = apps.map((app) => ({
+        name: app.name,
+        path: app.links.find((link) => link.kind === 'website')?.href ?? app.links[0].href
+      }));
+
+      return {
+        title,
+        description,
+        canonicalPath: '/apps',
+        canonicalUrl,
+        robots: INDEX_ROBOTS,
+        ogType: 'website',
+        ...defaultImageSeo(),
+        keywords:
+          'Compiled, Companion Baduk, Axyl Carefoot-Schulz, iOS strategy game, Android strategy game, Steam Go game, Baduk app',
+        priority: 0.9,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': graph(
+            collectionPageJsonLd(canonicalUrl, title, description, 'Independent apps'),
+            itemListJsonLd(canonicalUrl, 'Apps by Axyl Carefoot-Schulz', items),
+            breadcrumbJsonLd(route)
+          )
         }
       };
     }
@@ -616,7 +653,7 @@ export function getSeo(route: Route): SeoData {
       const description = truncate(
         `Explore ${count} ${
           count === 1 ? 'project, role, technology, or coursework item' : 'projects, roles, technologies, and coursework items'
-        } tagged ${route.tag} by Axyl Carefoot-Schulz, an applied AI software engineer in Calgary.`
+        } tagged ${route.tag} by Axyl Carefoot-Schulz, a software developer in Calgary.`
       );
       const canonicalUrl = absoluteUrl(route.canonicalPath);
       const items = getTagEntries(route.tag).map((entry) => ({

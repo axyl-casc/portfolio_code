@@ -1,4 +1,6 @@
 import type { Project } from './types';
+import voteClip from './assets/goguesser/voting.mp4';
+import votePoster from './assets/goguesser/round.jpg';
 import { badukAssets, defenderAssets, anscombesAssets, compiledAssets, wikiAssets, variniAssets, egyptianGlyphsAssets } from './projectAssets';
 
 export const projects: Project[] = [
@@ -6,14 +8,19 @@ export const projects: Project[] = [
     slug: 'beginner-go-ai-game',
     title: 'Companion Baduk',
     shortDescription:
-      'Commercial Go-learning desktop app on Steam (Early Access, 160+ downloads across itch.io and Steam) built around an explainable AI engine: heuristic evaluation, Monte Carlo search, difficulty scaling, and human-readable move explanations, plus a bundled language model that works with neural network engines to explain Go moves.',
-    highlight: 'On-device LLM move explanations',
+      'Companion Baduk pairs a Python game engine with an on-device language model. Players can ask why a move works, try a different move and review their games offline.',
+    highlight: 'Steam Early Access',
+    decision: {
+      title: 'Which move would you teach first?',
+      description:
+        'I kept the reasons behind each move alongside its score. That lets a learner compare the strongest move in a search with a tactic they can see on the board.'
+    },
     longDescription: [
       'Companion Baduk is a desktop game and instructional platform designed to introduce new players to Go (Baduk / Weiqi). Designed to run smoothly on Windows PCs (including lightweight devices like the Surface Pro 8), the application bridges the steep learning curve of Go by pairing players with modern, adaptive AI sparring partners and a comprehensive interactive curriculum.',
       'Unlike conventional black-box neural network engines that output opaque win-rate percentages, Companion Baduk uses an explainable AI architecture combining heuristic pattern evaluation, Monte Carlo rollout search, dynamic difficulty calibration, and human-readable natural-language move explanations. Players progress through structured scenario tutorials, solve curated Tsumego life-and-death puzzles, track rank progression from 40 kyu to 9 dan with belt color visualizations, and earn in-game currency without microtransactions to unlock historic pro game replays and custom board themes.'
     ],
     highlights: [
-      'Shipped on Steam as a paid Early Access title (23 Oct 2026); 120+ itch.io downloads and 40+ Steam owners as of Dec 2026, with a public community feedback roadmap',
+      'Shipped on Steam as a paid Early Access title (23 Oct 2026); 120+ itch.io downloads and 40+ Steam owners as of Dec 2026',
       'Bundled language model used with neural network engines to explain Go moves, fully offline; generative AI use disclosed on the Steam store page',
       'Explainable AI engine with heuristic evaluation, Monte Carlo search, and human-readable move reasoning',
       'Adaptive AI sparring partners calibrated across skill levels from complete beginner (40 kyu) to master (9 dan)',
@@ -38,11 +45,11 @@ export const projects: Project[] = [
     },
     caseStudy: {
       overview:
-        'Companion Baduk is a standalone desktop application and instructional platform designed to make learning the ancient game of Go (Baduk) intuitive, rewarding, and transparent. It combines an accessible Electron interface built with HTML5 Canvas, CSS3, and Vanilla JavaScript with a dedicated Python AI engine capable of evaluating board positions and explaining tactical ideas in plain English.',
+        'Companion Baduk brings a Python Go engine, interactive lessons and puzzles into an Electron desktop app. Players can ask for a hint during a game or revisit a position afterward.',
       problem:
-        'Go is notoriously difficult for novices: the state space exceeds the number of atoms in the universe, and modern superhuman neural networks (KataGo, Leela Zero) act as inscrutable black boxes that provide win percentages without actionable instruction. Beginners need opponents that scale naturally, make human-like mistakes, and explain why a move succeeds or fails.',
+        'A win probability tells a beginner how a move affects the game. It leaves them to work out which stones are in danger and where to play next.',
       solution:
-        'Engineered an explainable Go engine that couples state-space heuristic evaluation with Monte Carlo search. The engine analyzes liberty counts, eye shapes, ladder sequences, and influence gradients, mapping tactical board states to human-readable explanations. Packaged within a desktop app featuring tutorials, Tsumego puzzles, and belt-based progression.',
+        'I made each rule return a candidate move, a weight and a reason. The engine combines rules that point to the same intersection and can use Monte Carlo rollouts or KataGo to evaluate the candidates further.',
       architectureDiagram: `┌────────────────────────────────────────────────────────┐
 │          Electron / Vanilla HTML5 & Canvas UI          │
 │     (Interactive Goban, Tsumego Puzzles, Tutorials)    │
@@ -69,38 +76,11 @@ export const projects: Project[] = [
 └────────────────────────────────────────────────────────┘`,
       architectureDescription:
         'The application separates concerns cleanly: the presentation layer in Electron uses HTML5 Canvas, CSS3, and Vanilla JavaScript to handle high-DPI board rendering, move animations, and audio. The Node.js desktop layer orchestrates engine child processes, manages user session files, and relays commands over structured JSON streams to the Python AI core. The Python engine executes heuristic evaluation, Monte Carlo search rollouts, and rule adjudication, persisting player stats and unlockables in an embedded SQLite database.',
-      keyDecisions: [
-        {
-          title: 'Explainable Heuristics over Pure Neural Networks',
-          description:
-            'Rather than deploying heavy, uninterpretable deep neural weights, the AI engine uses modular heuristics (liberty pressure, stone connection, eye formation, corner dominance) that directly translate into clear tactical explanations for learners.'
-        },
-        {
-          title: 'Local Child Process Architecture',
-          description:
-            'Communicating with the Python AI subprocess over standard I/O with JSON streaming enabled fast response times, zero cloud API costs, and full offline functionality on low-power devices like the Microsoft Surface Pro 8.'
-        },
-        {
-          title: 'On-Device Language Model for Move Explanations',
-          description:
-            'The app ships with a local language model, used alongside neural network engines to explain Go moves in plain language. The bundled model is refreshed regularly as better small models release, keeping inference offline and free of cloud API costs. Generative AI use is disclosed on the Steam store page.'
-        },
-        {
-          title: 'Belt-Based Gamified Progression',
-          description:
-            'Implemented a structured belt system from 40 kyu white belt to 9 dan black belt with zero microtransactions, creating a clear sense of mastery through sparring matches, tutorial completion, and Tsumego mastery.'
-        }
-      ],
       challenges: [
         {
-          title: 'Real-time Natural Language Move Translation',
+          title: 'Keeping explanations grounded in the position',
           description:
-            'Converting complex geometric shapes, cutting points, and ladder conditions into concise, helpful sentences required creating a rule-based tactical vocabulary engine that prioritizes the most urgent board feature.'
-        },
-        {
-          title: 'Performance on Lightweight Hardware',
-          description:
-            'Optimized the Monte Carlo search depth and bitboard-style liberty calculations to guarantee sub-second move generation on integrated laptop processors without draining battery.'
+            'A single move can trigger several rules. Keeping each reason attached to its move lets the app explain a specific capture or connection while the local model handles the wording.'
         }
       ],
       results: [
@@ -110,7 +90,7 @@ export const projects: Project[] = [
         'Incorporated 4 game modes, comprehensive Tsumego puzzle suite, and multi-resolution zoom controls'
       ],
       limitations: [
-        'Early Access: core play is stable, but lessons, puzzles, and analysis tools are still expanding against a published ~1-year roadmap.',
+        'Early Access: core play is stable, while lessons, puzzles, and analysis tools continue to expand.',
         'The heuristic engine is intentionally weaker than KataGo-class neural engines; it trades raw strength for explainability.',
         'Move explanations depend on the bundled language model and neural network engines; explanation quality varies with the current model version.',
         'Windows-only at present, and first-run model setup takes a few minutes on low-power devices.'
@@ -120,73 +100,87 @@ export const projects: Project[] = [
     tags: ['Python', 'Electron', 'Node.js', 'SQLite', 'Applied AI', 'On-device LLM', 'Monte Carlo Search', 'Heuristic Evaluation', 'Algorithms', 'Desktop App']
   },
   {
+    slug: 'infinite-mind-games-wiki-docs',
+    title: 'Infinite Mind Pictures – Team Wiki',
+    shortDescription:
+      'As a web development intern, I worked with developers and educators to put onboarding guides, game design notes and coding lessons in one searchable Quartz site.',
+    highlight: 'Web development internship',
+    decision: {
+      title: 'Keep image processing out of the writing workflow',
+      description:
+        'Contributors can add the original screenshots to their Markdown guides. I used Python and Pillow to generate WebP copies that fit within 1920 × 1080 during the build. The script preserves the folder structure, so authors can organize images by lesson and keep the originals for editing.'
+    },
+    longDescription: [
+      'I worked with the team to organize onboarding and teaching materials and adapted the TypeScript components and styles in Quartz 4. Full-text search and links between notes give readers a way to find a guide or explore related topics.',
+      'Feedback from colleagues shaped the navigation and page hierarchy. I also worked on a resource portal for neurodivergent community members and partners, with an emphasis on readable layouts and clear headings.'
+    ],
+    highlights: [
+      'Centralized knowledge base built on Quartz 4 with markdown notes, wiki-links, and interactive graph views',
+      'Automated image compression pipeline using Python and Pillow integrated into build scripts',
+      'Neurodivergent-friendly, high-contrast accessible layouts designed for clear information hierarchy',
+      'Curriculum documentation supporting game design assets and community coding resources'
+    ],
+    description:
+      'An internal wiki for Infinite Mind Pictures with onboarding guides, lessons and design notes.',
+    demoUrl: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/',
+    thumbnail: wikiAssets.thumbnail,
+    gallery: wikiAssets.gallery,
+    section: 'featured',
+    tags: ['Quartz 4', 'React', 'TypeScript', 'Documentation', 'Accessibility', 'UI/UX', 'Python', 'Web App']
+  },
+  {
     slug: 'goguesser',
     title: 'GoGuesser',
     shortDescription:
-      'Real-time multi-user web service: session-authenticated voting and rate-limited, sanitized chat over Socket.IO, 100 ms state broadcasts, automated SGF puzzle rotation, and an automated Node test suite, deployed on Render.',
-    highlight: '100 ms live sync',
-    demoNote: 'Hosted on a free tier: the first load after idle can take 30–60 seconds to wake.',
-    longDescription: [
-      'GoGuesser is a deployed full-stack real-time web service (Node.js, Express, Socket.IO, Tailwind CSS) that tests players\' tactical intuition and positional judgment in Go. Players evaluate high-level match scenarios and compete by guessing the next move played, comparing their choices against both top artificial intelligence engines and professional master players.',
-      'The platform automatically rotates through Smart Game Format (SGF) files every 30 seconds, presenting three candidate moves: Move A (top AI engine recommendation), Move B (human professional play), and Move C (a common mistake or suboptimal line). Community votes are aggregated and broadcast to clients every 100 milliseconds for fluid live updates. The public chat room is rate-limited per user, sanitized with sanitize-html, and profanity-filtered, and displays each user\'s Go rank. The interactive board is rendered using WGo.js, and the application includes session integration allowing it to be launched directly from companion desktop Go software.'
-    ],
-    highlights: [
-      'Full-stack real-time service deployed on Render with Node.js, Express.js, Socket.IO, and Tailwind CSS',
-      'Session-based authentication (express-session), chat sanitization (sanitize-html), profanity filtering, and per-user rate limits',
-      'Automated server tests using the Node.js built-in test runner (node --test)',
-      'High-frequency (100ms) community vote synchronization across candidate moves',
-      'Three-way move analysis contrasting top AI evaluations, professional human moves, and tactical blunders',
-      'Automated 30-second SGF puzzle rotation parsing match trees into interactive WGo.js boards',
-      'Integrated rate-limited chat system displaying player rank metadata and session authentication'
-    ],
+      'Players have 30 seconds to pick the strongest Go move. Everyone sees the same board and the vote counts update as players change their minds.',
+    highlight: '9-second voting demo',
+    demoLabel: 'Try GoGuesser',
+    demoNote: 'No account required. Enter a display name to play. Render can take 30–60 seconds to wake up.',
+    thumbnail: votePoster,
+    demoClip: {
+      src: voteClip,
+      caption: '9-second demo with ten local test players. Watch the vote switch from B to C and back. B ends with five votes, C with three and A with two.'
+    },
+    decision: {
+      title: 'Send the full vote count after each change',
+      description:
+        'I keep three totals on the Node.js server. Socket.IO sends all three after each vote or removal and again every 100 ms. A client that misses an update catches up on the next one. That costs a little extra traffic even when nobody votes.'
+    },
     description:
-      'Real-time multi-user web service with session auth, sanitized rate-limited chat, 100 ms vote broadcasts, automated SGF puzzle rotation, and a Node test suite, deployed on Render.',
+      'A multiplayer Go game built with Node.js, Express and Socket.IO. Players join with a display name, vote on real game positions and see the totals update live.',
     demoUrl: 'https://goguesser.onrender.com/',
     githubUrl: 'https://github.com/axyl-casc/GoGuesser?tab=readme-ov-file#goguesser',
     caseStudy: {
       overview:
-        'GoGuesser is a deployed, full-stack real-time web game that challenges Go players worldwide to predict the next move in real tournament positions, comparing their intuition against superhuman AI engines and human professionals.',
+        'The server picks a position from a Go game record (SGF) and sends the same board orientation, three choices and countdown to every player. The browser renders the board with WGo.js and reveals the answer when time runs out.',
       problem:
-        'Traditional Go study is solitary and passive. Players review game records without active prediction pressure or community interaction, making it hard to develop sharp positional judgment.',
+        'People join at different points in a round. A new player needs to see the current position, remaining time and votes immediately.',
       solution:
-        'Built a fast-paced multiplayer platform where players vote in real time on 3 candidate moves under a 30-second countdown timer, seeing live consensus shifts and chatting with fellow players categorized by ranking.',
-      keyDecisions: [
-        {
-          title: 'High-Frequency 100ms State Broadcasts',
-          description:
-            'Aggregated incoming client vote deltas on the server and broadcast updates in 100ms batches to deliver responsive UI animations without overwhelming socket throughput.'
-        },
-        {
-          title: 'Hardened Public Chat',
-          description:
-            'The public realtime room is sanitized with sanitize-html, profanity-filtered, and rate-limited to one message per second per user (256 characters max), keeping an open community space usable without moderation staff.'
-        },
-        {
-          title: 'WGo.js Vector Board Integration',
-          description:
-            'Leveraged WGo.js for lightweight, sharp vector stone rendering with customized CSS theme integration to match the modern dark/light site aesthetic.'
-        }
-      ],
+        'Express creates a session from a display name. When the Socket.IO connection opens, the server sends the current round and totals. The client can start showing the game without waiting for a new puzzle.',
       results: [
-        'Shipped and deployed to Render with live continuous rotation',
-        'Server logic covered by an automated node --test suite; chat hardened with sanitization, profanity filtering, and rate limits',
-        'Built-in rate limiting, session-based authentication, and SGF tree parsing'
+        'Deployed the multiplayer game on Render with automatic puzzle rotation.',
+        'Added server tests with the built-in Node.js test runner.',
+        'Filtered and sanitized public chat, limited messages to 256 characters and rate-limited each connection.'
       ],
       limitations: [
-        'Free-tier Render hosting sleeps when idle, so the first load can take up to a minute.',
-        'Single server instance: no horizontal scaling, and state lives in sessions rather than a database.',
-        'Session-based identity rather than full user accounts; puzzle sets are curated monthly folders.'
+        'The server holds the round and vote counts in memory. A restart clears the current game.',
+        'Display names identify players for a session. The game has no persistent player accounts.'
       ]
     },
     section: 'featured',
-    tags: ['Node.js', 'Express.js', 'Socket.IO', 'Tailwind CSS', 'WGo.js', 'Real-time Web', 'Full-Stack', 'Automated Testing']
+    tags: ['Node.js', 'Express.js', 'Socket.IO', 'WGo.js', 'Real-time Web', 'Full-Stack', 'Automated Testing']
   },
   {
     slug: 'anscombes-quartet-research',
     title: "Anscombe's Quartet Research",
     shortDescription:
-      "Exploratory data analysis project demonstrating the critical importance of dataset visualization before calculating statistical models. Replicates Anscombe's Quartet using NumPy vectorized matrix solves, SymPy symbolic math, and Matplotlib.",
+      'I used Python to show how four datasets with nearly identical statistics can tell four different stories. I presented the work at Mount Royal University and the Alberta Mathematics Dialogue.',
     highlight: 'Presented at PIMS / AMD',
+    decision: {
+      title: 'Plot every dataset alongside its fitted line',
+      description:
+        'I used the same NumPy least-squares calculation for all four datasets and plotted each result in Matplotlib. The slopes agree, but the plots expose a curve in one dataset and a single point that determines the slope in another.'
+    },
     longDescription: [
       "Created an exploratory data analysis program in Python designed to demonstrate the critical importance of visualizing datasets prior to calculating statistical models. Anscombe's Quartet comprises four synthetic datasets that share virtually identical descriptive statistics (including mean, sample variance, linear correlation coefficient, and ordinary least-squares regression lines) yet reveal completely distinct structures when plotted.",
       "The project implements core statistical calculations using NumPy vector operations (including dot product variance formulas and least-squares matrix solves), as well as symbolic equation manipulation with SymPy and regex coefficient extraction. It demonstrates how outliers, non-linear curves, and high-leverage points can deceive purely numerical models. This research and data analysis was presented at Mount Royal University Research Days and the Alberta Mathematics Dialogue (AMD / PIMS event)."
@@ -209,18 +203,6 @@ export const projects: Project[] = [
         'Standard automated data pipelines frequently rely on summary metrics (mean, variance, R² values) to evaluate model quality. However, identical statistical summaries can conceal catastrophic non-linearities, clustering, and leverage outliers.',
       solution:
         'Developed a mathematical computation suite in Python utilizing NumPy matrix algebra, SymPy symbolic solvers, and Matplotlib visualization to compute identical descriptive profiles across radically diverging distributions, paired with visual diagnostic reports.',
-      keyDecisions: [
-        {
-          title: 'NumPy Vectorized Matrix Solvers',
-          description:
-            'Implemented least-squares regression lines using np.linalg.solve rather than black-box libraries, ensuring numerical transparency and precision.'
-        },
-        {
-          title: 'Conference Presentation & Dissemination',
-          description:
-            'Presented methodology and findings at both Mount Royal University Research Days and the Alberta Mathematics Dialogue (Pacific Institute for the Mathematical Sciences event).'
-        }
-      ],
       results: [
         'Presented at MRU Research Days and Alberta Mathematics Dialogue / PIMS',
         'Authored complete academic slide deck and open-source verification scripts'
@@ -324,30 +306,6 @@ export const projects: Project[] = [
     tags: ['C / C++', '68000 Assembly', 'Systems Programming', 'Hardware ISRs', 'Concurrency', 'Game Development']
   },
   {
-    slug: 'infinite-mind-games-wiki-docs',
-    title: 'Infinite Mind Games – Wiki Docs',
-    shortDescription:
-      'Internal knowledge platform shipped for Infinite Mind Pictures: Quartz 4 + React + TypeScript with an automated Python image-optimization pipeline, accessible neurodivergent-friendly layouts, and continuous deployment to GitHub Pages.',
-    highlight: 'Company-internal platform',
-    longDescription: [
-      'Developed an interactive digital garden and internal documentation platform for Infinite Mind Pictures using Quartz 4, TypeScript, and React. Built to streamline cross-functional collaboration, the wiki provides structured onboarding guides, game design documents, educational modules, and engineering roadmaps for developers, educators, and community partners.',
-      'As a Web Development Intern at Infinite Mind Pictures, I helped lead development with an emphasis on accessibility and neurodivergent-friendly UI/UX design. The platform incorporates automated image optimization via Python (Pillow) scripts, interactive backlinks and local graph visualizations, fast full-text client-side search, and seamless continuous deployment to GitHub Pages.'
-    ],
-    highlights: [
-      'Centralized knowledge base built on Quartz 4 with markdown notes, wiki-links, and interactive graph views',
-      'Automated image compression pipeline using Python and Pillow integrated into build scripts',
-      'Neurodivergent-friendly, high-contrast accessible layouts designed for clear information hierarchy',
-      'Curriculum documentation supporting game design assets and community coding resources'
-    ],
-    description:
-      'An interactive documentation site built with Quartz, featuring guides, learning modules, and development notes for Infinite Mind Games projects.',
-    demoUrl: 'https://infinite-mind-pictures-inc.github.io/Infinite-Mind-Wiki/',
-    thumbnail: wikiAssets.thumbnail,
-    gallery: wikiAssets.gallery,
-    section: 'featured',
-    tags: ['Quartz 4', 'React', 'TypeScript', 'Documentation', 'Accessibility', 'UI/UX', 'Python', 'Web App']
-  },
-  {
     slug: 'fancy-pants-outfitters-react-demo',
     title: 'Fancy Pants Outfitters (React Demo)',
     shortDescription:
@@ -418,8 +376,13 @@ export const projects: Project[] = [
     slug: 'assembly-board-game',
     title: 'Compiled (iOS & Android Strategy Game)',
     shortDescription:
-      'Commercial strategy game on the App Store and Google Play (8 languages) where players manipulate CPU registers in a shared cyclic loop, evaluate status flags, and pursue secret objectives. Built with React Native and TypeScript; 100% offline, no ads.',
-    highlight: 'App Store & Google Play · 8 languages',
+      'I shipped an offline strategy game for iOS and Android in eight languages. Players use instruction cards to program a shared 4-bit CPU. Compiled reached #5 on Canada’s paid Education chart.',
+    highlight: 'App Store & Google Play',
+    decision: {
+      title: 'Test game balance with the same engine players use',
+      description:
+        'Compiled collects no gameplay telemetry. I run the production TypeScript engine in a local Node.js simulator and replay seeded matches with the players in different seats. That lets me check whether a deck change gives the first player an advantage before I ship it.'
+    },
     longDescription: [
       'Compiled is an original strategy board game and native mobile application built for iOS and Android using React Native and TypeScript. The game translates fundamental low-level computer architecture (including 4-bit registers, cyclic instruction queues, status flags, and arithmetic overflow) into an accessible, competitive tabletop experience.',
       'Players stage instruction cards into a shared circular program loop (configured with 8, 12, or 16 memory slots) and step a shared 4-bit CPU through execution. The machine features four shared registers (R0 through R3) and four hardware status flags (Z: Zero, N: Negative, C: Carry, and V: Overflow). Because all players manipulate the exact same machine state, every staged instruction has immediate consequences: a command placed to advance your own agenda might inadvertently hand an opponent their victory condition or trigger arithmetic wraparound that derails the table.',
@@ -434,6 +397,7 @@ export const projects: Project[] = [
       '31 executable instruction cards across 3 unlockable tiers: Basic (9), Intermediate (19), and Advanced (31)',
       'Dual play modes: Adaptive singleplayer against 1–3 CPU AI rivals and same-device Pass-and-Play local multiplayer (2–4 players)',
       'Interactive 20-lesson instructional curriculum teaching binary math, two\'s complement arithmetic, branch jumps, and sabotage',
+      'Simulation-gated releases: headless AI self-play across 9 deck/objective combinations, 30 measured draw distributions, and 4 AI levels, backed by a seeded regression suite',
       'Private objective engine requiring dual simultaneous condition checks at turn completion to secure victory',
       'Privacy-first engineering: 100% local device state persistence with zero ads, analytics SDKs, or cloud accounts'
     ],
@@ -494,33 +458,28 @@ export const projects: Project[] = [
 └────────────────────────────────────────────────────────┘`,
       architectureDescription:
         'The application uses a unidirectional data flow architecture optimized for 60 FPS mobile rendering. The Virtual CPU Engine implements strict 4-bit two\'s complement arithmetic and flag updates (Zero, Negative, Carry, Overflow), isolating core computer science logic from presentation. The Game Turn Orchestrator manages the 5-phase turn sequence (Stage, Review, Advance, Execute, Check), while the AI engine evaluates candidate card placements by simulating forward register outcomes against secret objective probability matrices.',
-      keyDecisions: [
-        {
-          title: 'Shared-Register Zero-Sum Architecture',
-          description:
-            'Rather than giving each player an isolated board, all players manipulate the identical 4-bit register bank (R0–R3). This creates high-stakes tactical friction where any optimization for player A directly impacts player B\'s board state.'
-        },
-        {
-          title: 'Cyclic Memory Loop with 5-Instruction Branch Bounds',
-          description:
-            'To prevent infinite execution loops while preserving the tactical power of branching (BRA -3 to +3), the execution engine limits consecutive branch chains to 5 instructions before advancing the Program Counter.'
-        },
-        {
-          title: 'Strict 4-Bit Limits & Two\'s Complement Overflow',
-          description:
-            'Restricting values to 4 bits (-8 to +7 signed, 0 to 15 unsigned) makes mental math instant while producing frequent, dramatic arithmetic overflows that turn innocuous moves into game-changing surprises.'
-        },
-        {
-          title: 'Store Operations & Localization',
-          description:
-            'Shipped as a paid, ad-free iOS and Android title on the App Store and Google Play with a no-data-collection declaration; localized into English, Korean, Simplified Chinese, Traditional Chinese, French, Spanish, Russian, and Japanese, with balance updates and tester credits driven by player feedback.'
-        },
-        {
-          title: 'Zero-Telemetry, 100% Offline Architecture',
-          description:
-            'In strict adherence to digital minimalism and user privacy, the app contains zero ads, third-party analytics SDKs, or cloud accounts. All match states and tutorial progress are persisted strictly on-device.'
-        }
-      ],
+      verification: {
+        summary:
+          'A separate local Node application drives Compiled\'s real game engine through headless AI-vs-AI tournaments. It expands the three card tiers and three objective tiers into a nine-cell simulation matrix, samples one of thirty saved draw distributions per match, and seats two to four AIs from Easy through Expert. A live dashboard reports win rates, game length, draw rates, opcode usage, objective completion, and seat fairness; the same runs feed the deck and objective trainers.',
+        metrics: [
+          { value: '9', label: 'card × objective combinations' },
+          { value: '30', label: 'measured draw distributions' },
+          { value: '4', label: 'AI difficulty levels' },
+          { value: '1,000+', label: 'games per evaluation batch' }
+        ],
+        steps: [
+          { title: 'Compile', description: 'Build the production TypeScript engine into the harness.' },
+          { title: 'Self-play', description: 'Run seeded matches across every deck/objective cell in worker threads.' },
+          { title: 'Measure', description: 'Aggregate wins, pacing, fairness, and objective statistics.' },
+          { title: 'Confirm', description: 'Accept balance changes only after fresh validation; gate releases on typecheck + tests.' }
+        ],
+        highlights: [
+          'The simulator calls the same turn, objective, and AI functions as the app, so the harness cannot drift from shipped rules.',
+          'Seeded batches produce identical results across one or many workers, and training rotates every seating permutation.',
+          'Objective statistics persist across runs with atomic, cross-worker-safe writes; overperformers are pruned only after 100+ recorded games and regenerated.',
+          'Deck candidates must beat the incumbent on both discovery and fresh confirmation games before replacing a saved distribution.'
+        ]
+      },
       challenges: [
         {
           title: 'Accurate Flag Modeling (Carry vs. Overflow)',
@@ -533,6 +492,11 @@ export const projects: Project[] = [
             'Because players keep their victory objectives secret, CPU rivals evaluate moves using probabilistic heuristics, balancing progress toward their own objectives against disruptive sabotage of suspicious opponent moves.'
         },
         {
+          title: 'Verifying AI-Assisted Changes Without Production Telemetry',
+          description:
+            'Compiled is paid, offline, and collects no telemetry, so regressions cannot be detected from live player data. The simulation harness became the substitute: every AI-assisted change can be exercised through thousands of headless matches across decks, objectives, AI levels, and seating orders, while the test suite checks seeded determinism, partial-result accounting, graceful stop behavior, and atomic persistence. The harness stays local and never ships inside the app.'
+        },
+        {
           title: 'Mobile-Optimized Cyclic Program Board UX',
           description:
             'Visualizing a cyclic memory track, 4 registers with binary/hex representations, and card hands on compact mobile displays required a responsive layout with smooth sliding transitions.'
@@ -542,6 +506,8 @@ export const projects: Project[] = [
         'App Store (iOS) and Google Play (Android) distribution: about 40 monthly active players across eight languages',
         'Peaked at #5 on Canada\'s Education Top Paid chart and #78 on Canada\'s All Apps Top Paid chart (Dec 2026)',
         'Engineered full 31-instruction card suite spanning Basic, Intermediate, and Advanced tiers',
+        'Built a nine-cell self-play benchmark and live dashboard covering 30 draw distributions, four AI levels, and 2–4 player matches',
+        'Added a dedicated simulation suite that validates seeded reproducibility across worker counts, seating-order coverage, partial-run totals, and atomic statistics; typecheck and tests gate release work',
         'Built interactive 20-lesson curriculum and full same-device pass-and-play multiplayer',
         'Official companion project website live at axyl-casc.github.io/CompiledWebsite'
       ],
@@ -552,7 +518,7 @@ export const projects: Project[] = [
       ]
     },
     section: 'featured',
-    tags: ['iOS', 'Android', 'React Native', 'TypeScript', 'Assembly', 'Mobile App', 'Game Development', 'Education']
+    tags: ['iOS', 'Android', 'React Native', 'TypeScript', 'Assembly', 'Mobile App', 'Game Development', 'Education', 'Simulation', 'Automated Testing']
   },
   {
     slug: 'airplane-package-scheduler',

@@ -11,6 +11,7 @@ type RouteBase = {
 
 export type Route =
   | (RouteBase & { kind: 'home' })
+  | (RouteBase & { kind: 'apps' })
   | (RouteBase & { kind: 'projects' })
   | (RouteBase & { kind: 'hobbies' })
   | (RouteBase & { kind: 'tech-stack' })
@@ -39,6 +40,10 @@ export function resolveRoute(input: string): Route {
 
   if (path === '/') {
     return { kind: 'home', path, canonicalPath: '/' };
+  }
+
+  if (path === '/apps') {
+    return { kind: 'apps', path, canonicalPath: '/apps' };
   }
 
   if (path === '/other_projects') {
@@ -113,7 +118,7 @@ export function resolveRoute(input: string): Route {
 }
 
 export function allRoutePaths() {
-  const paths = new Set<string>(['/', '/other_projects', '/other_hobbies', '/tech-stack']);
+  const paths = new Set<string>(['/', '/apps', '/other_projects', '/other_hobbies', '/tech-stack']);
 
   projects.forEach((project) => paths.add(`/projects/${project.slug}`));
   hobbies.forEach((hobby) => paths.add(`/hobbies/${hobby.slug}`));
